@@ -72,11 +72,15 @@ public class SelectionManager
             _adder.Add(new ToggleRotatingCommand(e));
     }
 
-    public void MoveTo(Vector3 point)
+    public List<ProtoPackedEntityWithWorld> MoveTo(Vector3 point)
     {
+        List<ProtoPackedEntityWithWorld> res = new();
         foreach (var e in _highlights)
         {
             e.TryUnpack(out var _, out var entity);
+
+            if (_gameAspect.BuildingTagPool.Has(entity)) continue;
+
             if (!_updateAspect.HasCommandTagPool.Has(entity))
             {
                 ref var comm = ref _updateAspect.HasCommandTagPool.Add(entity);
@@ -84,18 +88,26 @@ public class SelectionManager
             }
 
             _adder.Add(new MoveEntityCommand(e, point, _playerID.ID));
+            res.Add(e);
         }
+        return res;
     }
 
-    public void Build(Vector3 buildingPoint)
+    public List<ProtoPackedEntityWithWorld> Build(Vector3 buildingPoint)
     {
+        List<ProtoPackedEntityWithWorld> res = new();
         foreach (var e in _highlights)
         {
             e.TryUnpack(out var _, out var entity);
+
+            if (_gameAspect.BuildingTagPool.Has(entity)) continue;
+
             ref var comm = ref _updateAspect.HasCommandTagPool.Add(entity);
             comm.CommandType = CommandType.Build;
 
             _adder.Add(new MoveEntityCommand(e, buildingPoint, _playerID.ID));
+            res.Add(e);
         }
+        return res;
     }
 }

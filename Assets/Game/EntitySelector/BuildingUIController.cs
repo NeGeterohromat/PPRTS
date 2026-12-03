@@ -31,6 +31,12 @@ public class BuildingUIController : MonoBehaviour
         DetailsPanel.SetActive(false);
     }
 
+    public void SelectWarehouse()
+    {
+        _currentlySelectedPrefab = PrefabDatabase.GetPrefab<BuildingType>((int)BuildingType.Warehouse);
+        ShowDetails("Warehouse", "All resourses", "400");
+    }
+
     public void SelectOilRig()
     {
         _currentlySelectedPrefab = PrefabDatabase.GetPrefab<BuildingType>((int)BuildingType.OilStation);

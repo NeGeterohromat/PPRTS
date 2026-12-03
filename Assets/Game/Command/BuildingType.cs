@@ -3,7 +3,8 @@ using UnityEngine;
 public enum BuildingType 
 {
     OilStation,
-    GasStation
+    GasStation,
+    Warehouse
 }
 
 

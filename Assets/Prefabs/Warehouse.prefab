@@ -13,7 +13,8 @@ GameObject:
   - component: {fileID: 7782489572643760054}
   - component: {fileID: 6366270040969916842}
   - component: {fileID: 2378954185759228025}
-  - component: {fileID: 9215537741678898094}
+  - component: {fileID: -8469089222937494171}
+  - component: {fileID: 1817031339354150602}
   m_Layer: 0
   m_Name: Warehouse
   m_TagString: Untagged
@@ -111,7 +112,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.8, y: 0.8, z: 0.8}
+  m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &2378954185759228025
 MonoBehaviour:
@@ -126,7 +127,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuildingGridData
   GridSize: {x: 2, y: 1}
---- !u!114 &9215537741678898094
+--- !u!114 &-8469089222937494171
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -135,49 +136,73 @@ MonoBehaviour:
   m_GameObject: {fileID: 6067091585414631351}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fd2e3b9377ea4b6b9d83eb1bc17d15a7, type: 3}
+  m_Script: {fileID: 11500000, guid: 90d64e7e1fe33224783608e095806723, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Leopotam.EcsProto.Unity::Leopotam.EcsProto.Unity.ProtoUnityAuthoring
+  m_EditorClassIdentifier: Assembly-CSharp::WarehouseAuthoring
   _worldName: 
   _authoringType: 0
   _destroyAfterAuthoring: 0
   Components:
-  - rid: 7766260245532770304
-  - rid: 7766260245532770305
-  - rid: 7766260245532770367
-  - rid: 7766260245532770370
-  - rid: 7766260245532770373
-  - rid: 7766260266294575167
+  - rid: 6269121811517014077
+  - rid: 6269121811517014078
+  - rid: 6269121811517014079
+  - rid: 6269121811517014080
+  - rid: 6269121811517014081
+  - rid: 6269121811517014082
+  - rid: 6269121811517014089
+  - rid: 6269121811517014092
+  MaxResourceAmount: 400
   references:
     version: 2
     RefIds:
-    - rid: 7766260245532770304
+    - rid: 6269121811517014077
       type: {class: PositionComponent, ns: , asm: Assembly-CSharp}
       data:
         X: 0
         Y: 0
-    - rid: 7766260245532770305
+    - rid: 6269121811517014078
       type: {class: BuildingHealthComponent, ns: , asm: Assembly-CSharp}
       data:
         Current: 0
         Max: 0
-    - rid: 7766260245532770367
+    - rid: 6269121811517014079
       type: {class: WarehouseComponent, ns: , asm: Assembly-CSharp}
       data:
         Resourse: 0
         CurrentAmount: 0
         MaxAmount: 0
-    - rid: 7766260245532770370
+    - rid: 6269121811517014080
       type: {class: PlacableBuildingComponent, ns: , asm: Assembly-CSharp}
       data:
         Price: 5000
-    - rid: 7766260245532770373
+    - rid: 6269121811517014081
       type: {class: OwnerComponent, ns: , asm: Assembly-CSharp}
       data:
         OwnerID: 0
-    - rid: 7766260266294575167
+    - rid: 6269121811517014082
       type: {class: InBuildingProcessTagComponent, ns: , asm: Assembly-CSharp}
       data:
         ProcessTime: 0
         CurrentProgress: 0
         TimeForOneBuilder: 5
+        isBuildersCame: 0
+    - rid: 6269121811517014089
+      type: {class: GameObjectComponent, ns: , asm: Assembly-CSharp}
+      data:
+        Obj: {fileID: 6067091585414631351}
+    - rid: 6269121811517014092
+      type: {class: BuildingTagComponent, ns: , asm: Assembly-CSharp}
+      data: 
+--- !u!114 &1817031339354150602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6067091585414631351}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c22ed6f71cc731469dab15eaed126da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HighlightableObject
+  highlightColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}

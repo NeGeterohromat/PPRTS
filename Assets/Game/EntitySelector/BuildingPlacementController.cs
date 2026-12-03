@@ -38,7 +38,7 @@ public class BuildingPlacementController : IProtoInitService
         foreach (var col in _ghostObject.GetComponentsInChildren<Collider>())
             Object.Destroy(col);
 
-        var authoring = _ghostObject.GetComponent<ResourceGeneratorAuthoring>();
+        var authoring = _ghostObject.GetComponent<ProtoUnityAuthoring>();
         if (authoring != null) Object.Destroy(authoring);
 
         SetGhostColor(_ghostObject, new Color(1f, 1f, 1f, 0.5f));
@@ -117,13 +117,13 @@ public class BuildingPlacementController : IProtoInitService
 
         if (!BuildingGridManager.Instance.IsAreaFree(gridPos, sizeX, sizeZ)) return;
 
-        if (selectionManager.Highlights.Count == 0) { Debug.Log("0 builders are selected"); Cancel(); return; }
-
         if (!TryPlayerPayPrice()) { Cancel(); return; }
 
-        _adder.Add(new PlaceBuildingCommand(gridPos, _prefabToBuild, hit.point.y, _playerID.ID, selectionManager.Highlights.ToArray()));
+        var builders = selectionManager.Build(hit.point);
 
-        selectionManager.Build(hit.point);
+        if (builders.Count == 0) { Debug.Log("0 builders are selected"); Cancel(); return; }
+
+        _adder.Add(new PlaceBuildingCommand(gridPos, _prefabToBuild, hit.point.y, _playerID.ID, builders.ToArray()));
 
         Debug.Log($"hit {hit.point}");
 

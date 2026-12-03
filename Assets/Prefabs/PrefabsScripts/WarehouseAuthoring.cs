@@ -5,7 +5,7 @@ using UnityEngine;
 public class WarehouseAuthoring : ProtoUnityAuthoring
 {
     [Header("Настройки здания")]
-    public float MaxResourceAmount = 40f;
+    public float MaxResourceAmount = 400f;
 
     protected override void Start()
     {

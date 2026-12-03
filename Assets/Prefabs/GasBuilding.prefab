@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 4891942874531687063}
   - component: {fileID: 1028210157096138778}
   - component: {fileID: 2546976938397201314}
+  - component: {fileID: 1021592067091664430}
   m_Layer: 0
   m_Name: GasBuilding
   m_TagString: Untagged
@@ -111,7 +112,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.8, y: 0.8, z: 1.8}
+  m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &1028210157096138778
 MonoBehaviour:
@@ -135,6 +136,8 @@ MonoBehaviour:
   - rid: 7766260245532770368
   - rid: 7766260245532770371
   - rid: 7766260266294575165
+  - rid: 6269121811517014087
+  - rid: 6269121811517014090
   ResourceToProduce: 6
   BaseRate: 5
   CycleTime: 2
@@ -161,6 +164,13 @@ MonoBehaviour:
         CycleTime: 0
         CurrentResourseAmount: 0
         MaxResourseAmount: 0
+    - rid: 6269121811517014087
+      type: {class: GameObjectComponent, ns: , asm: Assembly-CSharp}
+      data:
+        Obj: {fileID: 6257615634461742128}
+    - rid: 6269121811517014090
+      type: {class: BuildingTagComponent, ns: , asm: Assembly-CSharp}
+      data: 
     - rid: 7766260245532770368
       type: {class: PlacableBuildingComponent, ns: , asm: Assembly-CSharp}
       data:
@@ -175,6 +185,7 @@ MonoBehaviour:
         ProcessTime: 0
         CurrentProgress: 0
         TimeForOneBuilder: 10
+        isBuildersCame: 0
 --- !u!114 &2546976938397201314
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -188,3 +199,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuildingGridData
   GridSize: {x: 1, y: 2}
+--- !u!114 &1021592067091664430
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6257615634461742128}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c22ed6f71cc731469dab15eaed126da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HighlightableObject
+  highlightColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}

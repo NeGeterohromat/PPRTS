@@ -15,6 +15,7 @@ public class GameAspect : ProtoAspectInject
     public ProtoPool<WarehouseComponent> WarehousePool;
     public ProtoPool<PlacableBuildingComponent> PlacableBuildingPool;
     public ProtoPool<InBuildingProcessTagComponent> InBuildingProcessTagPool;
+    public ProtoPool<BuildingTagComponent> BuildingTagPool;
 
     public ProtoPool<PlayerTagComponent> Players;
     public ProtoPool<PlayerInventoryComponent> Inventories;
@@ -23,6 +24,9 @@ public class GameAspect : ProtoAspectInject
     public ProtoIt PlayerIterator = new(new[] { typeof(PlayerTagComponent), typeof(PlayerInventoryComponent) });
     public ProtoIt InBuildingProcessIterator = new(new[] { typeof(InBuildingProcessTagComponent) });
 }
+
+[ProtoUnityAuthoring]
+public struct BuildingTagComponent { }
 
 [ProtoUnityAuthoring]
 public struct PositionComponent

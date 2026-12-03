@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 6366270040969916842}
   - component: {fileID: 4285779846385223582}
   - component: {fileID: 2378954185759228025}
+  - component: {fileID: -6692552664779611889}
   m_Layer: 0
   m_Name: OilBuilding
   m_TagString: Untagged
@@ -111,7 +112,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.8, y: 0.8, z: 0.8}
+  m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &4285779846385223582
 MonoBehaviour:
@@ -135,6 +136,8 @@ MonoBehaviour:
   - rid: 7766260245532770369
   - rid: 7766260245532770372
   - rid: 7766260266294575166
+  - rid: 6269121811517014088
+  - rid: 6269121811517014091
   ResourceToProduce: 5
   BaseRate: 5
   CycleTime: 2
@@ -161,6 +164,13 @@ MonoBehaviour:
         CycleTime: 0
         CurrentResourseAmount: 0
         MaxResourseAmount: 0
+    - rid: 6269121811517014088
+      type: {class: GameObjectComponent, ns: , asm: Assembly-CSharp}
+      data:
+        Obj: {fileID: 6067091585414631351}
+    - rid: 6269121811517014091
+      type: {class: BuildingTagComponent, ns: , asm: Assembly-CSharp}
+      data: 
     - rid: 7766260245532770369
       type: {class: PlacableBuildingComponent, ns: , asm: Assembly-CSharp}
       data:
@@ -175,6 +185,7 @@ MonoBehaviour:
         ProcessTime: 0
         CurrentProgress: 0
         TimeForOneBuilder: 20
+        isBuildersCame: 0
 --- !u!114 &2378954185759228025
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -188,3 +199,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuildingGridData
   GridSize: {x: 1, y: 1}
+--- !u!114 &-6692552664779611889
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6067091585414631351}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c22ed6f71cc731469dab15eaed126da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HighlightableObject
+  highlightColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
