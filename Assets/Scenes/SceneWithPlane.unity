@@ -8255,11 +8255,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7760209326904099947, guid: 567dc45ce9a7bba479fcbd6b64746413, type: 3}
       propertyPath: Components.Array.size
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 7760209326904099947, guid: 567dc45ce9a7bba479fcbd6b64746413, type: 3}
       propertyPath: 'Components.Array.data[3]'
       value: 7766259907317203007
+      objectReference: {fileID: 0}
+    - target: {fileID: 7760209326904099947, guid: 567dc45ce9a7bba479fcbd6b64746413, type: 3}
+      propertyPath: 'Components.Array.data[4]'
+      value: 6269121811517014100
+      objectReference: {fileID: 0}
+    - target: {fileID: 7760209326904099947, guid: 567dc45ce9a7bba479fcbd6b64746413, type: 3}
+      propertyPath: 'managedReferences[6269121811517014100]'
+      value: Assembly-CSharp CarryComponent
       objectReference: {fileID: 0}
     - target: {fileID: 7760209326904099947, guid: 567dc45ce9a7bba479fcbd6b64746413, type: 3}
       propertyPath: 'managedReferences[7766259907317203007]'
@@ -8268,6 +8276,10 @@ PrefabInstance:
     - target: {fileID: 7760209326904099947, guid: 567dc45ce9a7bba479fcbd6b64746413, type: 3}
       propertyPath: managedReferences[7766259907317203007].OwnerID
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7760209326904099947, guid: 567dc45ce9a7bba479fcbd6b64746413, type: 3}
+      propertyPath: managedReferences[6269121811517014100].MaxAmount
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 7760209326904099947, guid: 567dc45ce9a7bba479fcbd6b64746413, type: 3}
       propertyPath: managedReferences[1121619792804970560].Position.x
@@ -8280,6 +8292,18 @@ PrefabInstance:
     - target: {fileID: 7760209326904099947, guid: 567dc45ce9a7bba479fcbd6b64746413, type: 3}
       propertyPath: managedReferences[1121619792804970560].Position.z
       value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7760209326904099947, guid: 567dc45ce9a7bba479fcbd6b64746413, type: 3}
+      propertyPath: managedReferences[6269121811517014100].CurrentResource
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7760209326904099947, guid: 567dc45ce9a7bba479fcbd6b64746413, type: 3}
+      propertyPath: managedReferences[6269121811517014100].CurrentCarryAmount
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7760209326904099947, guid: 567dc45ce9a7bba479fcbd6b64746413, type: 3}
+      propertyPath: managedReferences[6269121811517014100].IsInMovementProcessToTakeFromGoal
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 4712394336532044294, guid: 567dc45ce9a7bba479fcbd6b64746413, type: 3}
@@ -17233,11 +17257,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7760209326904099947, guid: 567dc45ce9a7bba479fcbd6b64746413, type: 3}
       propertyPath: Components.Array.size
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 7760209326904099947, guid: 567dc45ce9a7bba479fcbd6b64746413, type: 3}
       propertyPath: 'Components.Array.data[3]'
       value: 7766259907317203006
+      objectReference: {fileID: 0}
+    - target: {fileID: 7760209326904099947, guid: 567dc45ce9a7bba479fcbd6b64746413, type: 3}
+      propertyPath: 'Components.Array.data[4]'
+      value: 6269121811517014099
+      objectReference: {fileID: 0}
+    - target: {fileID: 7760209326904099947, guid: 567dc45ce9a7bba479fcbd6b64746413, type: 3}
+      propertyPath: 'managedReferences[6269121811517014099]'
+      value: Assembly-CSharp CarryComponent
       objectReference: {fileID: 0}
     - target: {fileID: 7760209326904099947, guid: 567dc45ce9a7bba479fcbd6b64746413, type: 3}
       propertyPath: 'managedReferences[7766259907317203006]'
@@ -17246,6 +17278,10 @@ PrefabInstance:
     - target: {fileID: 7760209326904099947, guid: 567dc45ce9a7bba479fcbd6b64746413, type: 3}
       propertyPath: managedReferences[7766259907317203006].OwnerID
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7760209326904099947, guid: 567dc45ce9a7bba479fcbd6b64746413, type: 3}
+      propertyPath: managedReferences[6269121811517014099].MaxAmount
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 7760209326904099947, guid: 567dc45ce9a7bba479fcbd6b64746413, type: 3}
       propertyPath: managedReferences[1121619792804970560].Position.x
@@ -17258,6 +17294,18 @@ PrefabInstance:
     - target: {fileID: 7760209326904099947, guid: 567dc45ce9a7bba479fcbd6b64746413, type: 3}
       propertyPath: managedReferences[1121619792804970560].Position.z
       value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7760209326904099947, guid: 567dc45ce9a7bba479fcbd6b64746413, type: 3}
+      propertyPath: managedReferences[6269121811517014099].CurrentResource
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7760209326904099947, guid: 567dc45ce9a7bba479fcbd6b64746413, type: 3}
+      propertyPath: managedReferences[6269121811517014099].CurrentCarryAmount
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7760209326904099947, guid: 567dc45ce9a7bba479fcbd6b64746413, type: 3}
+      propertyPath: managedReferences[6269121811517014099].IsInMovementProcessToTakeFromGoal
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 4712394336532044294, guid: 567dc45ce9a7bba479fcbd6b64746413, type: 3}

@@ -112,6 +112,7 @@ MonoBehaviour:
   - rid: 1121619792804970559
   - rid: 1121619792804970560
   - rid: 7766259907317203005
+  - rid: 6269121811517014098
   references:
     version: 2
     RefIds:
@@ -128,6 +129,13 @@ MonoBehaviour:
       data:
         Position: {x: 0, y: 0, z: 0}
         Rotation: {x: 0, y: 0, z: 0, w: 0}
+    - rid: 6269121811517014098
+      type: {class: CarryComponent, ns: , asm: Assembly-CSharp}
+      data:
+        MaxAmount: 5
+        CurrentCarryAmount: 0
+        CurrentResource: 0
+        IsInMovementProcessToTakeFromGoal: 0
     - rid: 7766259907317203005
       type: {class: OwnerComponent, ns: , asm: Assembly-CSharp}
       data:

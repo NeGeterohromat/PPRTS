@@ -9,7 +9,8 @@ public class MovementModule : IProtoModule
     {
         systems
             .AddSystem(new PathCalculationSystem())
-            .AddSystem(new MovementSystem());
+            .AddSystem(new MovementSystem())
+            .AddSystem(new CarryingSystem());
     }
 
     public IProtoAspect[] Aspects() => null; // аспект регистрируется в мире отдельно

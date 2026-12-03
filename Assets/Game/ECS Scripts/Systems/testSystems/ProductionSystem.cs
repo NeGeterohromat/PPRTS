@@ -13,7 +13,7 @@ public class ProductionSystem : IProtoInitSystem, IProtoRunSystem
 
     public void Init(IProtoSystems systems)
     {
-        _producers = new ProtoIt(new[] { typeof(ProductionComponent), typeof(BuildingHealthComponent), typeof(OwnerComponent) });
+        _producers = new ProtoIt(new[] { typeof(ProductionComponent), typeof(BuildingHealthComponent), typeof(OwnerComponent), typeof(WarehouseComponent) });
         _producers.Init(systems.World());
 
         _players = new ProtoIt(new[] { typeof(PlayerTagComponent), typeof(PlayerInventoryComponent) });
@@ -30,6 +30,7 @@ public class ProductionSystem : IProtoInitSystem, IProtoRunSystem
 
             ref var prod = ref _aspect.Productions.Get(entity);
             ref var health = ref _aspect.BuildingHealths.Get(entity);
+            ref var ware = ref _aspect.WarehousePool.Get(entity);
 
             if (health.Current <= 0) continue;
 
@@ -52,36 +53,36 @@ public class ProductionSystem : IProtoInitSystem, IProtoRunSystem
                     switch (prod.OutputResource)
                     {
                         case ResourceType.Wood:
-                            if (prod.CurrentResourseAmount + prod.BaseRate <= prod.MaxResourseAmount)
+                            if (ware.CurrentAmount + prod.BaseRate <= ware.MaxAmount)
                             {
                                 isResourseMined = true;
                                 inv.Wood += prod.BaseRate;
-                                prod.CurrentResourseAmount += prod.BaseRate;
+                                ware.CurrentAmount += prod.BaseRate;
                             }
                             break;
                         case ResourceType.Coal:
-                            if (prod.CurrentResourseAmount + prod.BaseRate <= prod.MaxResourseAmount)
+                            if (ware.CurrentAmount + prod.BaseRate <= ware.MaxAmount)
                             {
                                 isResourseMined = true;
                                 inv.Coal += prod.BaseRate;
-                                prod.CurrentResourseAmount += prod.BaseRate;
+                                ware.CurrentAmount += prod.BaseRate;
                             }
                             break;
                         //case ResourceType.Steel: inv.Steel += prod.BaseRate; break;
                         case ResourceType.Oil:
-                            if (prod.CurrentResourseAmount + prod.BaseRate <= prod.MaxResourseAmount)
+                            if (ware.CurrentAmount + prod.BaseRate <= ware.MaxAmount)
                             {
                                 isResourseMined = true;
                                 inv.Oil += prod.BaseRate;
-                                prod.CurrentResourseAmount += prod.BaseRate;
+                                ware.CurrentAmount += prod.BaseRate;
                             }
                             break;
                         case ResourceType.Gas:
-                            if (prod.CurrentResourseAmount + prod.BaseRate <= prod.MaxResourseAmount)
+                            if (ware.CurrentAmount + prod.BaseRate <= ware.MaxAmount)
                             {
                                 isResourseMined = true;
                                 inv.Gas += prod.BaseRate;
-                                prod.CurrentResourseAmount += prod.BaseRate;
+                                ware.CurrentAmount += prod.BaseRate;
                             }
                             break;
                     }

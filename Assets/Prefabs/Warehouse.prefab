@@ -151,6 +151,7 @@ MonoBehaviour:
   - rid: 6269121811517014082
   - rid: 6269121811517014089
   - rid: 6269121811517014092
+  - rid: 6269121811517014097
   MaxResourceAmount: 400
   references:
     version: 2
@@ -193,6 +194,11 @@ MonoBehaviour:
     - rid: 6269121811517014092
       type: {class: BuildingTagComponent, ns: , asm: Assembly-CSharp}
       data: 
+    - rid: 6269121811517014097
+      type: {class: TransformDataComponent, ns: , asm: Assembly-CSharp}
+      data:
+        Position: {x: 0, y: 0, z: 0}
+        Rotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!114 &1817031339354150602
 MonoBehaviour:
   m_ObjectHideFlags: 0

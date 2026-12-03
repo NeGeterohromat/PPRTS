@@ -1,5 +1,6 @@
 public enum CommandType
 {
     MoveTo,
-    Build
+    Build,
+    Carry
 }

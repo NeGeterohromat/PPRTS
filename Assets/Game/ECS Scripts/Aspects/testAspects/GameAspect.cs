@@ -59,9 +59,6 @@ public struct ProductionComponent
     public float BaseRate;
     public float Progress;
     public float CycleTime;
-
-    public float CurrentResourseAmount;
-    public float MaxResourseAmount;
 }
 
 [ProtoUnityAuthoring]

@@ -9,6 +9,7 @@ public class OppositionAISystem : IProtoRunSystem, IProtoInitSystem
 
     [DI] private ICommandAdder adder;
     [DI] private GameAspect aspect;
+    [DI] private UnityUpdateAspect updateAspect;
 
     private ProtoWorld world;
 
@@ -51,6 +52,12 @@ public class OppositionAISystem : IProtoRunSystem, IProtoInitSystem
         if (!isGoing && isSpawned && isEntity && Time.realtimeSinceStartup >= goTimeInSeconds) 
         {
             isGoing = true;
+            aiEntity.TryUnpack(out var _, out var en);
+            if (!updateAspect.HasCommandTagPool.Has(en))
+            {
+                ref var comm = ref updateAspect.HasCommandTagPool.Add(en);
+                comm.CommandType = CommandType.MoveTo;
+            }
             adder.Add(new MoveEntityCommand(aiEntity, new Vector3(9.3f, 0, 3.2f), aiID));
         }
     }

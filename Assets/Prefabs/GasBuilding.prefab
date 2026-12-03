@@ -138,10 +138,12 @@ MonoBehaviour:
   - rid: 7766260266294575165
   - rid: 6269121811517014087
   - rid: 6269121811517014090
+  - rid: 6269121811517014093
+  - rid: 6269121811517014095
+  MaxResourceAmount: 40
   ResourceToProduce: 6
   BaseRate: 5
   CycleTime: 2
-  MaxResourceAmount: 40
   references:
     version: 2
     RefIds:
@@ -162,8 +164,6 @@ MonoBehaviour:
         BaseRate: 0
         Progress: 0
         CycleTime: 0
-        CurrentResourseAmount: 0
-        MaxResourseAmount: 0
     - rid: 6269121811517014087
       type: {class: GameObjectComponent, ns: , asm: Assembly-CSharp}
       data:
@@ -171,6 +171,17 @@ MonoBehaviour:
     - rid: 6269121811517014090
       type: {class: BuildingTagComponent, ns: , asm: Assembly-CSharp}
       data: 
+    - rid: 6269121811517014093
+      type: {class: WarehouseComponent, ns: , asm: Assembly-CSharp}
+      data:
+        Resourse: 0
+        CurrentAmount: 0
+        MaxAmount: 0
+    - rid: 6269121811517014095
+      type: {class: TransformDataComponent, ns: , asm: Assembly-CSharp}
+      data:
+        Position: {x: 0, y: 0, z: 0}
+        Rotation: {x: 0, y: 0, z: 0, w: 0}
     - rid: 7766260245532770368
       type: {class: PlacableBuildingComponent, ns: , asm: Assembly-CSharp}
       data:

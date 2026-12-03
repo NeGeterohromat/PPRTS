@@ -41,6 +41,8 @@ public class MouseSelector : MonoBehaviour, IProtoInitService
         _actions.Player.ToggleRotate.performed += OnToggleRotate;
         _actions.Player.MoveEntities.performed += OnMoveEntities;
         _actions.Player.CreateCircleEntity.performed += OnCreateCircleEntity;
+        _actions.Player.SetCarryIntoGoal.performed += OnSetCarryIntoGoal;
+        _actions.Player.SetTakeFromGoal.performed += OnSetTakeFromGoal;
     }
 
     public void StartPlacementMode(GameObject prefab)
@@ -100,5 +102,15 @@ public class MouseSelector : MonoBehaviour, IProtoInitService
         _adder.Add(new CreateEntityCommand(EntityType.RotatingCircle,
             new Vector3(point.x, 0, point.z),
             _playerID.ID));
+    }
+
+    private void OnSetTakeFromGoal(InputAction.CallbackContext context)
+    {
+        _selection.SetTakeFromGoal();
+    }
+
+    private void OnSetCarryIntoGoal(InputAction.CallbackContext context)
+    {
+        _selection.SetCarryIntoGoal();
     }
 }
