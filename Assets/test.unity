@@ -18745,6 +18745,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EcsStartup
   mouseSelector: {fileID: 1888388830}
   uiEvents: {fileID: 1888388832}
+  aiBuildingPrefab: {fileID: 6257615634461742128, guid: 62ef7a8ad34044b4eadf89b5a6e25e2c, type: 3}
+  aiPlatform: {fileID: 1528287606}
+  aiBuildGridPos: {x: 10, y: 14}
+  aiBuildY: 1.54
 --- !u!114 &1888388830
 MonoBehaviour:
   m_ObjectHideFlags: 0
