@@ -8,7 +8,7 @@ using UnityEngine.InputSystem;
 public class BuildingPlacementController : IProtoInitService
 {
     [Header("Настройки сетки")]
-    public float GridSize = 1.0f;
+    public float GridSize;
     public LayerMask GroundLayer;
 
     private GameObject _prefabToBuild;
@@ -18,6 +18,7 @@ public class BuildingPlacementController : IProtoInitService
     [DI] private ThisPlayerID _playerID;
     [DI] private GameAspect aspect;
     [DI] private SelectionManager selectionManager;
+    [DI] private BuildingGridManager gridManager;
     private Camera _mainCamera; // или брать Camera.main внутри
 
     public bool IsPlacing => _prefabToBuild != null && _ghostObject != null;
@@ -88,7 +89,7 @@ public class BuildingPlacementController : IProtoInitService
 
             _ghostObject.transform.position = ghostPos;
 
-            if (BuildingGridManager.Instance.IsAreaFree(gridPos, sizeX, sizeZ))
+            if (gridManager.IsAreaFree(gridPos, sizeX, sizeZ))
                 SetGhostColor(_ghostObject, new Color(0f, 1f, 0f, 0.5f));
             else
                 SetGhostColor(_ghostObject, new Color(1f, 0f, 0f, 0.5f));
@@ -115,7 +116,7 @@ public class BuildingPlacementController : IProtoInitService
         int sizeX = gridData != null ? gridData.GridSize.x : 1;
         int sizeZ = gridData != null ? gridData.GridSize.y : 1;
 
-        if (!BuildingGridManager.Instance.IsAreaFree(gridPos, sizeX, sizeZ)) return;
+        if (!gridManager.IsAreaFree(gridPos, sizeX, sizeZ)) return;
 
         if (!TryPlayerPayPrice()) { Cancel(); return; }
 
@@ -123,11 +124,11 @@ public class BuildingPlacementController : IProtoInitService
 
         if (builders.Count == 0) { Debug.Log("0 builders are selected"); Cancel(); return; }
 
-        _adder.Add(new PlaceBuildingCommand(gridPos, _prefabToBuild, hit.point.y, _playerID.ID, builders.ToArray()));
+        _adder.Add(new PlaceBuildingCommand(gridPos, GridSize, _prefabToBuild, hit.point.y, _playerID.ID, builders.ToArray()));
 
         Debug.Log($"hit {hit.point}");
 
-        BuildingGridManager.Instance.OccupyArea(gridPos, sizeX, sizeZ);
+        gridManager.OccupyArea(gridPos, sizeX, sizeZ);
 
         Cancel();
     }

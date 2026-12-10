@@ -1,25 +1,24 @@
+using Leopotam.EcsProto;
+using Leopotam.EcsProto.QoL;
 using System.Collections.Generic;
 using UnityEngine;
 using static BuildingData;
 
-public class BuildingGridManager : MonoBehaviour
+public class BuildingGridManager : IProtoInitService
 {
-    public static BuildingGridManager Instance { get; private set; }
 
     public Dictionary<Vector2Int, PositionData> positions = new();
 
-    [Header("������ ����� �������� (� �������)")]
-    public int Padding = 1;
-    public Vector2Int LeftBottomWorldBorder;
-    public Vector2Int RightTopWorldBorder;
+    public int Padding { get; private set; } = 0;
+    public Vector2Int LeftBottomWorldBorder { get; private set; } = new Vector2Int(0, 0);
+    public Vector2Int RightTopWorldBorder { get; private set; } = new Vector2Int(128, 128);
 
     private HashSet<Vector2Int> _occupiedCells = new HashSet<Vector2Int>();
 
 
 
-    private void Awake()
+    public void Init(IProtoSystems systems)
     {
-        Instance = this;
         SetBorders();
     }
 

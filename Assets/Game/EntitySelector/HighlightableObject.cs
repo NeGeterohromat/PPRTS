@@ -11,7 +11,7 @@ public class HighlightableObject : MonoBehaviour
 
     void Start()
     {
-        objectRenderer = GetComponent<Renderer>();
+        objectRenderer = GetComponentInChildren<Renderer>();
 
         if (objectRenderer != null)
         {

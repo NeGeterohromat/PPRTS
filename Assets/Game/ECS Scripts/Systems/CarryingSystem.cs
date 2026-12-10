@@ -11,7 +11,6 @@ public class CarryingSystem : IProtoRunSystem, IProtoInitSystem
     [DI] private GameAspect _gameAspect;
     [DI] private ICommandAdder adder;
     [DI] ThisPlayerID player;
-    private float _speed = 0.5f; // настройте под вашу игру
     private ProtoWorld world;
 
     public void Init(IProtoSystems systems)

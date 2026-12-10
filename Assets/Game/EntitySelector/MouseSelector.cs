@@ -99,7 +99,7 @@ public class MouseSelector : MonoBehaviour, IProtoInitService
     private void OnCreateCircleEntity(InputAction.CallbackContext context)
     {
         var point = _selection.LastClickedPoint;
-        _adder.Add(new CreateEntityCommand(EntityType.RotatingCircle,
+        _adder.Add(new CreateEntityCommand(EntityType.Worker,
             new Vector3(point.x, 0, point.z),
             _playerID.ID));
     }

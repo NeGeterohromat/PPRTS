@@ -7,14 +7,16 @@ using Leopotam.EcsProto.QoL;
 public class PlaceBuildingCommand : ICommand
 {
     private readonly Vector2Int _gridPosition;
+    private readonly float _cellSize;
     private readonly GameObject _buildingPrefab;
     private readonly float _yPosition;
     private readonly int _ownerID;
     private readonly ProtoPackedEntityWithWorld[] _builders;
 
-    public PlaceBuildingCommand(Vector2Int gridPosition, GameObject buildingPrefab, float yPosition, int ownerID, 
+    public PlaceBuildingCommand(Vector2Int gridPosition, float cellSize, GameObject buildingPrefab, float yPosition, int ownerID, 
         params ProtoPackedEntityWithWorld[] builders)
     {
+        _cellSize = cellSize;
         _gridPosition = gridPosition;
         _buildingPrefab = buildingPrefab;
         _yPosition = yPosition;
@@ -24,21 +26,19 @@ public class PlaceBuildingCommand : ICommand
 
     public void Execute()
     {
-        float cellSize = 1.0f;
-
         // ����� ������ ������ �� �������, ��� � � MouseSelector
         BuildingGridData gridData = _buildingPrefab.GetComponent<BuildingGridData>();
         int sizeX = gridData != null ? gridData.GridSize.x : 1;
         int sizeZ = gridData != null ? gridData.GridSize.y : 1;
 
         // ���������� ������ (����� ��� ��, ��� �������)
-        float offsetX = (sizeX * cellSize) / 2f;
-        float offsetZ = (sizeZ * cellSize) / 2f;
+        float offsetX = (sizeX * _cellSize) / 2f;
+        float offsetZ = (sizeZ * _cellSize) / 2f;
 
         Vector3 worldPosition = new Vector3(
-            _gridPosition.x * cellSize + offsetX,
+            _gridPosition.x * _cellSize + offsetX,
             _yPosition,
-            _gridPosition.y * cellSize + offsetZ
+            _gridPosition.y * _cellSize + offsetZ
         );
 
         var obj = Object.Instantiate(_buildingPrefab, worldPosition, Quaternion.identity);

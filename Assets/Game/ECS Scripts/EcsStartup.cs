@@ -32,6 +32,8 @@ public sealed class EcsStartup : MonoBehaviour
             .AddService(actions, typeof(InputSystem_Actions))
             .AddService(mouseSelector)
             .InitHere<MouseSelector>()
+            .AddService(new BuildingGridManager())
+            .InitHere<BuildingGridManager>()
             .AddService(new SelectionManager())
             .AddService(new MultiSelectionController())
             .AddService(new ObjectSelectionController())
