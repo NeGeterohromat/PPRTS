@@ -27,6 +27,11 @@ public class MovementSystem : IProtoRunSystem
                 if (comm.CommandType == CommandType.MoveTo)
                     _updateAspect.HasCommandTagPool.Del(entity);
 
+                if (_updateAspect.NeedUpdateAnimatorEventPool.Has(entity))
+                    _updateAspect.NeedUpdateAnimatorEventPool.Del(entity);
+                ref var ev = ref _updateAspect.NeedUpdateAnimatorEventPool.Add(entity);
+                ev.AnimationName = Animation.idle;
+
                 continue;
             }
 

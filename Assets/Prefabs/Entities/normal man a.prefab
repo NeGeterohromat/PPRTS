@@ -78,6 +78,7 @@ MonoBehaviour:
   - rid: 1121619792804970560
   - rid: 7766259907317203005
   - rid: 6269121811517014098
+  - rid: 6269122015739510846
   references:
     version: 2
     RefIds:
@@ -97,6 +98,10 @@ MonoBehaviour:
         CurrentCarryAmount: 0
         CurrentResource: 0
         IsInMovementProcessToTakeFromGoal: 0
+    - rid: 6269122015739510846
+      type: {class: AnimatorComponent, ns: , asm: Assembly-CSharp}
+      data:
+        Animator: {fileID: 1303869121318198913}
     - rid: 7766259907317203005
       type: {class: OwnerComponent, ns: , asm: Assembly-CSharp}
       data:

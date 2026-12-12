@@ -13,6 +13,8 @@ public class UnityUpdateAspect : ProtoAspectInject
     public ProtoPool<HighlightedTagComponent> HighlightedTagPool;
     public ProtoPool<UnhighlightEventComponent> UnhighlightEventPool;
     public ProtoPool<HasCommandTagComponent> HasCommandTagPool;
+    public ProtoPool<AnimatorComponent> AnimatorPool;
+    public ProtoPool<NeedUpdateAnimatorEventComponent> NeedUpdateAnimatorEventPool;
 
     public ProtoIt TransformUpdateIterator = new(new[]
         {
@@ -45,8 +47,23 @@ public class UnityUpdateAspect : ProtoAspectInject
             typeof(HighlightedTagComponent),
             typeof(GameObjectComponent)
         });
+    public ProtoIt NeedUpdateAnimatorEventComponent = new(new[]
+        {
+            typeof(NeedUpdateAnimatorEventComponent),
+            typeof(AnimatorComponent)
+        });
+
 }
 
+[ProtoUnityAuthoring]
+public struct AnimatorComponent
+{
+    public Animator Animator;
+}
+public struct NeedUpdateAnimatorEventComponent
+{
+    public Animation AnimationName;
+}
 public struct HasCommandTagComponent 
 {
     public CommandType CommandType;

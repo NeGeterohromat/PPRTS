@@ -1,0 +1,156 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4746914762725959669
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5442941512380211216}
+  - component: {fileID: 2302339911365035005}
+  - component: {fileID: 6636148454629505822}
+  - component: {fileID: 4568289114650083874}
+  - component: {fileID: 4556130427818480600}
+  m_Layer: 0
+  m_Name: BuildingBase
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5442941512380211216
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4746914762725959669}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &2302339911365035005
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4746914762725959669}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &6636148454629505822
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4746914762725959669}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90d64e7e1fe33224783608e095806723, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WarehouseAuthoring
+  _worldName: 
+  _authoringType: 0
+  _destroyAfterAuthoring: 0
+  Components:
+  - rid: 6269121811517014077
+  - rid: 6269121811517014078
+  - rid: 6269121811517014079
+  - rid: 6269121811517014080
+  - rid: 6269121811517014081
+  - rid: 6269121811517014082
+  - rid: 6269121811517014089
+  - rid: 6269121811517014092
+  - rid: 6269121811517014097
+  MaxResourceAmount: 400
+  references:
+    version: 2
+    RefIds:
+    - rid: 6269121811517014077
+      type: {class: PositionComponent, ns: , asm: Assembly-CSharp}
+      data:
+        X: 0
+        Y: 0
+    - rid: 6269121811517014078
+      type: {class: BuildingHealthComponent, ns: , asm: Assembly-CSharp}
+      data:
+        Current: 0
+        Max: 0
+    - rid: 6269121811517014079
+      type: {class: WarehouseComponent, ns: , asm: Assembly-CSharp}
+      data:
+        Resourse: 0
+        CurrentAmount: 0
+        MaxAmount: 0
+    - rid: 6269121811517014080
+      type: {class: PlacableBuildingComponent, ns: , asm: Assembly-CSharp}
+      data:
+        Price: 5000
+    - rid: 6269121811517014081
+      type: {class: OwnerComponent, ns: , asm: Assembly-CSharp}
+      data:
+        OwnerID: 0
+    - rid: 6269121811517014082
+      type: {class: InBuildingProcessTagComponent, ns: , asm: Assembly-CSharp}
+      data:
+        ProcessTime: 0
+        CurrentProgress: 0
+        TimeForOneBuilder: 5
+        isBuildersCame: 0
+    - rid: 6269121811517014089
+      type: {class: GameObjectComponent, ns: , asm: Assembly-CSharp}
+      data:
+        Obj: {fileID: 4746914762725959669}
+    - rid: 6269121811517014092
+      type: {class: BuildingTagComponent, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 6269121811517014097
+      type: {class: TransformDataComponent, ns: , asm: Assembly-CSharp}
+      data:
+        Position: {x: 0, y: 0, z: 0}
+        Rotation: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &4568289114650083874
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4746914762725959669}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dda83cab43cdca5459275b190c6259b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BuildingGridData
+  GridSize: {x: 1, y: 1}
+--- !u!114 &4556130427818480600
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4746914762725959669}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c22ed6f71cc731469dab15eaed126da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HighlightableObject
+  highlightColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}

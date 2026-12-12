@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6bc4510b9742fd40b4ffe8a88db4527, type: 3}
   m_Name: OilRig
   m_EditorClassIdentifier: Assembly-CSharp::BuildingToPrefab
-  Prefab: {fileID: 6067091585414631351, guid: 3e558891ebdbb8b4183d896803492277, type: 3}
+  Prefab: {fileID: 5006522965909060406, guid: 90e30ef6aedd5d04db0e51e448499a38, type: 3}
   Type: 0

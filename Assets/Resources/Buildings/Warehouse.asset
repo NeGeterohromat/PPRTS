@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6bc4510b9742fd40b4ffe8a88db4527, type: 3}
   m_Name: Warehouse
   m_EditorClassIdentifier: Assembly-CSharp::BuildingToPrefab
-  Prefab: {fileID: 6067091585414631351, guid: 46130bc4b643a76459a378d689a53406, type: 3}
+  Prefab: {fileID: 2624700172268745737, guid: 6a571522aa9e3d845a67328c2666fa8f, type: 3}
   Type: 2
