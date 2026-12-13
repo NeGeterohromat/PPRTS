@@ -5,12 +5,14 @@ public class PlaceBuildingCommand : ICommand
     private readonly Vector2Int _gridPosition;
     private readonly GameObject _buildingPrefab;
     private readonly float _yPosition;
+    private readonly int _ownerId;
 
-    public PlaceBuildingCommand(Vector2Int gridPosition, GameObject buildingPrefab, float yPosition)
+    public PlaceBuildingCommand(Vector2Int gridPosition, GameObject buildingPrefab, float yPosition, int ownerId)
     {
         _gridPosition = gridPosition;
         _buildingPrefab = buildingPrefab;
         _yPosition = yPosition;
+        _ownerId = ownerId;
     }
 
     public void Execute()
@@ -30,7 +32,13 @@ public class PlaceBuildingCommand : ICommand
             _gridPosition.y * cellSize + offsetZ
         );
 
-        Object.Instantiate(_buildingPrefab, worldPosition, Quaternion.identity);
+        GameObject newBuilding = Object.Instantiate(_buildingPrefab, worldPosition, Quaternion.identity);
+        var authoring = newBuilding.GetComponent<ResourceGeneratorAuthoring>();
+        if (authoring != null)
+        {
+            authoring.OwnerId = _ownerId;
+        }
+
         Debug.Log($"Построено здание на {_gridPosition}");
     }
 }

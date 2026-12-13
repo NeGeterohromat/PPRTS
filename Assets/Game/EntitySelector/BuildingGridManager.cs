@@ -38,4 +38,16 @@ public class BuildingGridManager : MonoBehaviour
             }
         }
     }
+
+    public PositionData GetDataInPosition(Vector2Int position)
+    {
+        var data = new PositionData(position.x, position.y);
+
+        if (_occupiedCells.Contains(position))
+        {
+            data.isBuilding = true;
+        }
+
+        return data;
+    }
 }

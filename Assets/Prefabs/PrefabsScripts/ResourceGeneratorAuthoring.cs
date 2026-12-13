@@ -5,6 +5,7 @@ using UnityEngine;
 public class ResourceGeneratorAuthoring : ProtoUnityAuthoring
 {
     [Header("Настройки здания")]
+    public int OwnerId = 1;
     public ResourceType ResourceToProduce = ResourceType.Wood;
     public float BaseRate = 5f;
     public float CycleTime = 2f;
@@ -31,5 +32,8 @@ public class ResourceGeneratorAuthoring : ProtoUnityAuthoring
             CycleTime = CycleTime,
             Progress = 0
         };
+
+        ref var owner = ref aspect.OwnerComponents.Add(entity);
+        owner.OwnerID = OwnerId;
     }
 }

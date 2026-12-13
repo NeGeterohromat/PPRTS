@@ -5,7 +5,7 @@ using UnityEngine;
 public class ProductionSystem : IProtoInitSystem, IProtoRunSystem
 {
     [DI] private GameAspect _aspect;
-    [DI] private UIEvents _uiEvents; 
+    [DI] private UIEvents _uiEvents;
 
     private ProtoIt _producers;
     private ProtoIt _players;
@@ -36,28 +36,44 @@ public class ProductionSystem : IProtoInitSystem, IProtoRunSystem
             {
                 prod.Progress -= prod.CycleTime;
 
+                int ownerId = 1;
+                if (_aspect.OwnerComponents.Has(entity))
+                {
+                    ref var owner = ref _aspect.OwnerComponents.Get(entity);
+                    ownerId = owner.OwnerID; 
+                }
+
                 foreach (var player in _players)
                 {
-                    ref var inv = ref _aspect.Inventories.Get(player);
+                    ref var playerTag = ref _aspect.Players.Get(player);
 
-                    switch (prod.OutputResource)
+                    if (playerTag.ID == ownerId)
                     {
-                        case ResourceType.Wood:
-                            inv.Wood += prod.BaseRate;
-                            _uiEvents.OnUpdateWood.Invoke(inv.Wood);
-                            break;
-                        case ResourceType.Coal:
-                            inv.Coal += prod.BaseRate;
-                            _uiEvents.OnUpdateCoal.Invoke(inv.Coal);
-                            break;
-                        case ResourceType.Oil:
-                            inv.Oil += prod.BaseRate;
-                            _uiEvents.OnUpdateOil.Invoke(inv.Oil);
-                            break;
-                        case ResourceType.Gas:
-                            inv.Gas += prod.BaseRate;
-                            _uiEvents.OnUpdateGas.Invoke(inv.Gas);
-                            break;
+                        ref var inv = ref _aspect.Inventories.Get(player);
+
+                        switch (prod.OutputResource)
+                        {
+                            case ResourceType.Wood:
+                                inv.Wood += prod.BaseRate;
+                                if (ownerId == 1 && _uiEvents != null) _uiEvents.OnUpdateWood.Invoke(inv.Wood);
+                                break;
+                            case ResourceType.Coal:
+                                inv.Coal += prod.BaseRate;
+                                if (ownerId == 1 && _uiEvents != null) _uiEvents.OnUpdateCoal.Invoke(inv.Coal);
+                                break;
+                            case ResourceType.Oil:
+                                inv.Oil += prod.BaseRate;
+                                if (ownerId == 1 && _uiEvents != null) _uiEvents.OnUpdateOil.Invoke(inv.Oil);
+                                break;
+                            case ResourceType.Gas:
+                                inv.Gas += prod.BaseRate;
+                                if (ownerId == 1 && _uiEvents != null) _uiEvents.OnUpdateGas.Invoke(inv.Gas);
+                                break;
+                        }
+
+                        Debug.Log($"[ProductionSystem] Игрок {ownerId} получил {prod.BaseRate} {prod.OutputResource}.");
+
+                        break; 
                     }
                 }
             }

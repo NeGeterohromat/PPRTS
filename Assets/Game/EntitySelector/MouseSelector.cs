@@ -1,6 +1,7 @@
 ﻿using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 public class MouseSelector : MonoBehaviour, IProtoInitService
@@ -44,12 +45,17 @@ public class MouseSelector : MonoBehaviour, IProtoInitService
 
     public void StartPlacementMode(GameObject prefab)
     {
-        _buildingPlacement.StartPlacement(prefab);
+        _buildingPlacement.StartPlacement(prefab, _playerID.ID);
     }
 
     private void Update()
     {
         if (Mouse.current == null) return;
+
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+        {
+            return;
+        }
 
         Vector2 mousePosition = Mouse.current.position.ReadValue();
         Ray ray = _mainCamera.ScreenPointToRay(mousePosition);

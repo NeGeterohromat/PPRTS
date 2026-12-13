@@ -128,7 +128,7 @@ public sealed class PlaceBuildingGoapAction : IGoapCommandAction
 
         if (_buildingPrefab != null && commandAdder != null)
         {
-            commandAdder.Add(new PlaceBuildingCommand(_gridPosition, _buildingPrefab, _yPosition));
+            commandAdder.Add(new PlaceBuildingCommand(_gridPosition, _buildingPrefab, _yPosition, 2));
         }
 
         progress.Phase = AIExecutionPhase.ExecutingCommand;

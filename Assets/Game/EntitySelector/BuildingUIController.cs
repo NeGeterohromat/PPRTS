@@ -57,6 +57,18 @@ public class BuildingUIController : MonoBehaviour
 
     public void OnBuildButtonClicked()
     {
+        if (mouseSelector == null)
+        {
+            Debug.LogError("ОШИБКА: В инспекторе Canvas (в скрипте BuildingUIController) не привязан MouseSelector!");
+            return;
+        }
+
+        if (_currentlySelectedPrefab == null)
+        {
+            Debug.LogError("ОШИБКА: Здание не выбрано! Нажми на 'Нефтяная вышка' слева перед постройкой.");
+            return;
+        }
+
         mouseSelector.StartPlacementMode(_currentlySelectedPrefab);
         //ConstructionPanel.SetActive(false);
         DetailsPanel.SetActive(false);
