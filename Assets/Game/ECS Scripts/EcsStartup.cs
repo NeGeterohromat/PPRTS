@@ -20,22 +20,41 @@ public sealed class EcsStartup : MonoBehaviour
     {
         ProtoWorld world = new ProtoWorld(new BaseAspect());
 
+        var playerID = new ThisPlayerID() { ID = 1 };
+
         CommandQueue fullQueue = new CommandQueue();
         InstanceQueue = fullQueue;
         ICommandAdder adder = fullQueue;
         ICommandPopper popper = fullQueue;
         actions = new();
         actions.Enable();
+
         float buildY = aiPlatform != null
             ? aiPlatform.position.y + aiPlatform.lossyScale.y * 0.5f
             : aiBuildY;
 
         _systems = new ProtoSystems(world)
             .AddModule(new AutoInjectModule(true))
+
+            .AddService(playerID)
             .AddService(adder, typeof(ICommandAdder))
             .AddService(popper, typeof(ICommandPopper))
             .AddService(actions, typeof(InputSystem_Actions))
+
             .AddService(uiEvents)
+
+            .AddService(mouseSelector)
+            .InitHere<MouseSelector>()
+            .AddService(new SelectionManager())
+            .AddService(new MultiSelectionController())
+            .AddService(new ObjectSelectionController())
+            .AddService(new BuildingPlacementController())
+            .InitHere<BuildingPlacementController>()
+            .AddService(new BuildingData())
+            .AddService(new PathfindingService())
+            .AddService(new BuildingEvents())
+
+            .AddModule(new MovementModule()) 
             .AddModule(new UnityModule())
             .AddModule(new CameraMovementModule())
             .AddModule(new CubeRotationModule())
@@ -43,13 +62,11 @@ public sealed class EcsStartup : MonoBehaviour
 
             .AddSystem(new ProductionSystem())
             .AddSystem(new ConsumptionSystem())
-   
+            .AddSystem(new OppositionAISystem(aiBuildingPrefab, aiBuildGridPos, buildY)) 
+            .AddSystem(new CommandExecuteSystem());
 
-            .AddSystem(new OppositionAISystem(aiBuildingPrefab, aiBuildGridPos, buildY))
-            .AddSystem(new CommandExecuteSystem())
-            .AddSystem(mouseSelector);
-
-        CreatePlayer();
+        CreatePlayer(1);
+        CreatePlayer(2);
         _systems.Init();
 
         var aspect = _systems.World().Aspect<GameAspect>();
@@ -66,16 +83,22 @@ public sealed class EcsStartup : MonoBehaviour
             ActionTimer = 0f,
             CurrentAction = ""
         };
+
+        PrefabDatabase.Init();
     }
-    private void CreatePlayer()
+
+    private void CreatePlayer(int id)
     {
         var aspect = _systems.World().Aspect<GameAspect>();
         ref var tag = ref aspect.Players.NewEntity(out var player);
         ref var inv = ref aspect.Inventories.Add(player);
+
+        tag.ID = id; 
+
         inv.Wood = 0;
         inv.Coal = 0;
         inv.Food = 0;
-        Debug.Log("Игрок создан");
+        Debug.Log($"Игрок {id} создан");
     }
 
     private void Update() => _systems?.Run();
@@ -85,4 +108,9 @@ public sealed class EcsStartup : MonoBehaviour
         _systems?.Destroy();
         _systems = null;
     }
+}
+
+public struct ThisPlayerID
+{
+    public int ID;
 }

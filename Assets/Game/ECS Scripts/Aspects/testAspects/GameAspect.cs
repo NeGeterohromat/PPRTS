@@ -3,7 +3,7 @@ using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 using Leopotam.EcsProto.Unity;
 
-public class GameAspect : BaseAspect
+public class GameAspect : ProtoAspectInject
 {
     public ProtoPool<PositionComponent> Positions;
     public ProtoPool<ProductionComponent> Productions;
@@ -16,6 +16,7 @@ public class GameAspect : BaseAspect
     public ProtoPool<AIAgentComponent> AIAgents;
     public ProtoPool<AIStateComponent> AIStates;
     public ProtoPool<AICommandProgressComponent> CommandProgresses;
+    public ProtoPool<OwnerComponent> OwnerComponents;
 }
 
 [ProtoUnityAuthoring]
@@ -49,7 +50,13 @@ public struct ConsumptionComponent
 
 public struct PlayerTagComponent
 {
-  
+    public int ID;
+}
+
+[ProtoUnityAuthoring]
+public struct OwnerComponent
+{
+    public int OwnerID;
 }
 
 public struct PlayerInventoryComponent
