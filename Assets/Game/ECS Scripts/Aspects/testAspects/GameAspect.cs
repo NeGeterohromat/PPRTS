@@ -98,6 +98,7 @@ public struct AICommandProgressComponent
     public string ActiveActionName;
     public float Elapsed;
     public float RequiredDuration;
+    public float PlanCooldown;
 }
 
 public struct MoveUnitCommand
