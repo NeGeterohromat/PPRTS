@@ -4,7 +4,8 @@ public enum BuildingType
 {
     OilStation,
     GasStation,
-    Warehouse
+    Warehouse,
+    TradeBase
 }
 
 

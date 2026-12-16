@@ -12,10 +12,12 @@ public class PlaceBuildingCommand : ICommand
     private readonly float _yPosition;
     private readonly int _ownerID;
     private readonly ProtoPackedEntityWithWorld[] _builders;
+    private readonly bool _isPrePlacement;
 
-    public PlaceBuildingCommand(Vector2Int gridPosition, float cellSize, GameObject buildingPrefab, float yPosition, int ownerID, 
+    public PlaceBuildingCommand(Vector2Int gridPosition, float cellSize, GameObject buildingPrefab, float yPosition, int ownerID, bool isPrePlacement,
         params ProtoPackedEntityWithWorld[] builders)
     {
+        _isPrePlacement = isPrePlacement;
         _cellSize = cellSize;
         _gridPosition = gridPosition;
         _buildingPrefab = buildingPrefab;
@@ -50,11 +52,12 @@ public class PlaceBuildingCommand : ICommand
         comps.Remove(ownerComp);
         comps.Remove(processComp);
 
+        var processTime = _isPrePlacement ? 0 : W / (1f + 0.75f * (_builders.Length - 1));
         var owner = new OwnerComponent() { OwnerID = _ownerID };
         var process = new InBuildingProcessTagComponent() 
         { 
             CurrentProgress = 0, 
-            ProcessTime = W / (1f + 0.75f * (_builders.Length - 1)), 
+            ProcessTime = processTime, 
             Builders = _builders,
             isBuildersCame = false
         };

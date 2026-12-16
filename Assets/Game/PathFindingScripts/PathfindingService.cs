@@ -239,7 +239,6 @@ public class PathfindingService
         foreach (var dir in LoopDirections(cellWithoutRound, 5))
         {
             var neighbor = cell + dir;
-            Debug.Log($"dir {dir} {neighbor}");
             var nd = gridManager.GetDataInPosition(neighbor);
 
             if (Mathf.Abs(dir.x) == Mathf.Abs(dir.y))
@@ -259,7 +258,6 @@ public class PathfindingService
                         dy = 0;
                     }
                     res = (neighbor + new Vector2(dx,dy)) * CellLength;
-                    Debug.Log($"res {res} , {dir * (new Vector2(-1f / Mathf.Abs(dir.x), -1f / Mathf.Abs(dir.y)))} , {neighbor + (dir * (new Vector2(-1f / dir.x, -1f / dir.y)))}");
                     break;
                 }
             }
@@ -355,11 +353,9 @@ public class PathfindingService
                     if (IsNodeInOneCellWithVector(start, lastNode)) break;
                 }
                 var b = IsNodeInOneCellWithVector(start, lastNode);
-                Debug.Log($"{b} {start} {lastNode.X} {lastNode.Z}");
                 if (!b)
                     path.Add(new Vector2(startV.X * CellLength, startV.Z * CellLength));
                 path.Reverse();
-                Debug.Log(string.Join(' ',path));
                 return path;
             }
 

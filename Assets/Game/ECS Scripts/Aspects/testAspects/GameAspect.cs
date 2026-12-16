@@ -16,6 +16,8 @@ public class GameAspect : ProtoAspectInject
     public ProtoPool<PlacableBuildingComponent> PlacableBuildingPool;
     public ProtoPool<InBuildingProcessTagComponent> InBuildingProcessTagPool;
     public ProtoPool<BuildingTagComponent> BuildingTagPool;
+    public ProtoPool<TradeBaseComponent> TradeBasePool;
+    public ProtoPool<NeedTradeBaseUpdateEventComponent> NeedTradeBaseUpdateEventPool;
 
     public ProtoPool<PlayerTagComponent> Players;
     public ProtoPool<PlayerInventoryComponent> Inventories;
@@ -23,10 +25,24 @@ public class GameAspect : ProtoAspectInject
 
     public ProtoIt PlayerIterator = new(new[] { typeof(PlayerTagComponent), typeof(PlayerInventoryComponent) });
     public ProtoIt InBuildingProcessIterator = new(new[] { typeof(InBuildingProcessTagComponent) });
+    public ProtoIt TradeBaseIterator = new(new[] { typeof(TradeBaseComponent), typeof(NeedTradeBaseUpdateEventComponent) });
 }
 
 [ProtoUnityAuthoring]
 public struct BuildingTagComponent { }
+
+public struct NeedTradeBaseUpdateEventComponent { }
+
+[ProtoUnityAuthoring]
+public struct TradeBaseComponent
+{
+    public float Wood;
+    public float Coal;
+    public float Food;
+    public float Oil;
+    public float Gas;
+    public float Steel;
+}
 
 [ProtoUnityAuthoring]
 public struct PositionComponent

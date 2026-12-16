@@ -4140,7 +4140,7 @@ Transform:
   m_GameObject: {fileID: 381209642}
   serializedVersion: 2
   m_LocalRotation: {x: 0.535255, y: 0.07350644, z: -0.046828765, w: 0.8401821}
-  m_LocalPosition: {x: 15, y: 10, z: 0}
+  m_LocalPosition: {x: 20, y: 10, z: 15}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4218,7 +4218,7 @@ MonoBehaviour:
     - rid: 1121619996846587967
       type: {class: TransformDataComponent, ns: , asm: Assembly-CSharp}
       data:
-        Position: {x: 15, y: 10, z: 0}
+        Position: {x: 20, y: 10, z: 15}
         Rotation: {x: 0.5352551, y: 0.0735064, z: -0.046828747, w: 0.84018207}
     - rid: 1121619996846587968
       type: {class: GameObjectComponent, ns: , asm: Assembly-CSharp}

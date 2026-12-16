@@ -23,6 +23,7 @@ public sealed class EcsStartup : MonoBehaviour
         ICommandPopper popper = fullQueue;
         actions = new();
         actions.Enable();
+        var buildingGridManager = new BuildingGridManager();
 
         _systems = new ProtoSystems(world)
             .AddModule(new AutoInjectModule(true))
@@ -30,9 +31,10 @@ public sealed class EcsStartup : MonoBehaviour
             .AddService(adder, typeof(ICommandAdder))
             .AddService(popper, typeof(ICommandPopper))
             .AddService(actions, typeof(InputSystem_Actions))
+            .AddService(new PriceCreator())
             .AddService(mouseSelector)
             .InitHere<MouseSelector>()
-            .AddService(new BuildingGridManager())
+            .AddService(buildingGridManager)
             .InitHere<BuildingGridManager>()
             .AddService(new SelectionManager())
             .AddService(new MultiSelectionController())
@@ -53,16 +55,19 @@ public sealed class EcsStartup : MonoBehaviour
             .AddSystem(new ConsumptionSystem())
 
             .AddSystem(new OppositionAISystem())
-            .AddSystem(new BuildingProcessSystem());
+            .AddSystem(new BuildingProcessSystem())
+            .AddSystem(new TradeFromBaseSystem());
 
-        CreatePlayer(1);
-        CreatePlayer(2);
+
         _systems.Init();
 
         PrefabDatabase.Init();
+
+        CreatePlayer(1, adder, new Vector2Int(18, 18), mouseSelector.GridSize, 0, buildingGridManager);
+        CreatePlayer(2, adder, new Vector2Int(105, 105), mouseSelector.GridSize, 0, buildingGridManager);
     }
 
-    private void CreatePlayer(int id)
+    private void CreatePlayer(int id, ICommandAdder adder, Vector2Int basePosition, float cellSize, float yPosition, BuildingGridManager manager)
     {
         var aspect = _systems.World().Aspect<GameAspect>();
         ref var tag = ref aspect.Players.NewEntity(out var player);
@@ -72,6 +77,15 @@ public sealed class EcsStartup : MonoBehaviour
         inv.Coal = 0;
         inv.Food = 0;
         inv.Money = 100_000;
+
+        var tradeBase = PrefabDatabase.GetPrefab<BuildingType>((int)BuildingType.TradeBase);
+
+        adder.Add(new PlaceBuildingCommand(basePosition, cellSize, tradeBase,
+            yPosition, id, true, new ProtoPackedEntityWithWorld[] { }));
+
+        var size = tradeBase.GetComponent<BuildingGridData>();
+        manager.OccupyArea(basePosition, size.GridSize.x, size.GridSize.y);
+
         Debug.Log($"Игрок {id} создан");
     }
 

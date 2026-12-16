@@ -3,11 +3,11 @@ using Leopotam.EcsProto.QoL;
 using Leopotam.EcsProto.Unity;
 using System;
 using UnityEngine;
+using static UnityEngine.EventSystems.EventTrigger;
 
 public class CarryingSystem : IProtoRunSystem, IProtoInitSystem
 {
     [DI] private MovementAspect _aspect;
-    [DI] private UnityUpdateAspect _updateAspect;
     [DI] private GameAspect _gameAspect;
     [DI] private ICommandAdder adder;
     [DI] ThisPlayerID player;
@@ -31,13 +31,33 @@ public class CarryingSystem : IProtoRunSystem, IProtoInitSystem
             takeFromGoal.TakeFromGoal.TryUnpack(out var _, out var takeFromEntity);
             ref var carryIntoWarehouse = ref _gameAspect.WarehousePool.Get(carryIntoEntity);
             ref var takeFromWarehouse = ref _gameAspect.WarehousePool.Get(takeFromEntity);
-            if (!carryComp.IsInMovementProcessToTakeFromGoal) // Unit arrived at the destination, directing onward
-                TryGoToTakeFromGoal(world.PackEntityWithWorld(entity), ref carryComp, ref takeFromWarehouse,
-                    ref carryIntoWarehouse, takeFromGoal.GoalPosition);
+
+            if (_gameAspect.TradeBasePool.Has(carryIntoEntity))
+            {
+                ref var tradeBaseComponent = ref _gameAspect.TradeBasePool.Get(carryIntoEntity);
+                ToggleUnitCarrying(ref carryComp, entity, ref takeFromWarehouse, ref carryIntoWarehouse, ref takeFromGoal, 
+                    ref carryIntoGoal, true, ref tradeBaseComponent, ref carryIntoEntity);
+            }
             else
-                TryGoToCarryIntoGoal(world.PackEntityWithWorld(entity), ref carryComp, ref takeFromWarehouse,
-                    ref carryIntoWarehouse, carryIntoGoal.GoalPosition);
+            {
+                var tradeFiction = new TradeBaseComponent();
+                ToggleUnitCarrying(ref carryComp, entity, ref takeFromWarehouse, ref carryIntoWarehouse, ref takeFromGoal,
+                    ref carryIntoGoal, false, ref tradeFiction, ref carryIntoEntity);
+            }
         }
+    }
+
+    private void ToggleUnitCarrying(ref CarryComponent carryComp, ProtoEntity entity, ref WarehouseComponent takeFromWarehouse,
+        ref WarehouseComponent carryIntoWarehouse, ref HasTakeFromGoalComponent takeFromGoal, ref HasCarryIntoGoalComponent carryIntoGoal,
+        bool isTradeBase, ref TradeBaseComponent tradeBaseComponent, ref ProtoEntity carryIntoEntity)
+    {
+
+        if (!carryComp.IsInMovementProcessToTakeFromGoal) // Unit arrived at the destination, directing onward
+            TryGoToTakeFromGoal(world.PackEntityWithWorld(entity), ref carryComp, ref takeFromWarehouse,
+                ref carryIntoWarehouse, takeFromGoal.GoalPosition, isTradeBase, ref tradeBaseComponent, ref carryIntoEntity);
+        else
+            TryGoToCarryIntoGoal(world.PackEntityWithWorld(entity), ref carryComp, ref takeFromWarehouse,
+                ref carryIntoWarehouse, carryIntoGoal.GoalPosition);
     }
 
     private void TryGoToCarryIntoGoal(ProtoPackedEntityWithWorld unit, ref CarryComponent carry,
@@ -63,7 +83,24 @@ public class CarryingSystem : IProtoRunSystem, IProtoInitSystem
     }
 
     private void TryGoToTakeFromGoal(ProtoPackedEntityWithWorld unit, ref CarryComponent carry, 
-        ref WarehouseComponent takeFromGoal, ref WarehouseComponent carryIntoGoal, Vector3 takeFromPosition)
+        ref WarehouseComponent takeFromGoal, ref WarehouseComponent carryIntoGoal, Vector3 takeFromPosition,
+        bool isTradeBase, ref TradeBaseComponent tradeBaseComponent, ref ProtoEntity carryIntoEntity)
+    {
+        if (isTradeBase)
+        {
+            PutInTradeBase(ref carry, ref tradeBaseComponent, ref carryIntoEntity);
+        }
+        else
+        {
+            PutInWarehouse(ref carry, ref carryIntoGoal);
+        }
+
+
+        adder.Add(new MoveEntityCommand(unit,takeFromPosition,player.ID));
+        carry.IsInMovementProcessToTakeFromGoal = true;
+    }
+
+    private void PutInWarehouse(ref CarryComponent carry, ref WarehouseComponent carryIntoGoal)
     {
         if (carryIntoGoal.Resourse == ResourceType.None) carryIntoGoal.Resourse = carry.CurrentResource;
 
@@ -72,7 +109,7 @@ public class CarryingSystem : IProtoRunSystem, IProtoInitSystem
         if (carryIntoGoal.CurrentAmount + carry.CurrentCarryAmount > carryIntoGoal.MaxAmount)
         {
             carry.CurrentCarryAmount -= carryIntoGoal.MaxAmount - carryIntoGoal.CurrentAmount;
-            carryIntoGoal.CurrentAmount = carryIntoGoal.MaxAmount;            
+            carryIntoGoal.CurrentAmount = carryIntoGoal.MaxAmount;
         }
         else
         {
@@ -80,8 +117,23 @@ public class CarryingSystem : IProtoRunSystem, IProtoInitSystem
             carry.CurrentCarryAmount = 0;
             carry.CurrentResource = ResourceType.None;
         }
-        adder.Add(new MoveEntityCommand(unit,takeFromPosition,player.ID));
-        carry.IsInMovementProcessToTakeFromGoal = true;
+    }
+
+    private void PutInTradeBase(ref CarryComponent carry, ref TradeBaseComponent tradeBaseComponent, ref ProtoEntity carryIntoEntity)
+    {
+        switch (carry.CurrentResource)
+        {
+            case ResourceType.Coal: tradeBaseComponent.Coal += carry.CurrentCarryAmount; break;
+            case ResourceType.Food: tradeBaseComponent.Food += carry.CurrentCarryAmount; break;
+            case ResourceType.Gas: tradeBaseComponent.Gas += carry.CurrentCarryAmount; break;
+            case ResourceType.Oil: tradeBaseComponent.Oil += carry.CurrentCarryAmount; break;
+            case ResourceType.Wood: tradeBaseComponent.Wood += carry.CurrentCarryAmount; break;
+            case ResourceType.Steel: tradeBaseComponent.Steel += carry.CurrentCarryAmount; break;
+        }
+        if (!_gameAspect.NeedTradeBaseUpdateEventPool.Has(carryIntoEntity))
+            _gameAspect.NeedTradeBaseUpdateEventPool.Add(carryIntoEntity);
+        carry.CurrentCarryAmount = 0;
+        carry.CurrentResource = ResourceType.None;
     }
 }
 

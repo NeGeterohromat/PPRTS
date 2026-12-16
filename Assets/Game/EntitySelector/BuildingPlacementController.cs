@@ -124,7 +124,7 @@ public class BuildingPlacementController : IProtoInitService
 
         if (builders.Count == 0) { Debug.Log("0 builders are selected"); Cancel(); return; }
 
-        _adder.Add(new PlaceBuildingCommand(gridPos, GridSize, _prefabToBuild, hit.point.y, _playerID.ID, builders.ToArray()));
+        _adder.Add(new PlaceBuildingCommand(gridPos, GridSize, _prefabToBuild, hit.point.y, _playerID.ID, false, builders.ToArray()));
 
         Debug.Log($"hit {hit.point}");
 
