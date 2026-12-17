@@ -1,4 +1,4 @@
-using Leopotam.EcsProto;
+﻿using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 using Leopotam.EcsProto.Unity;
 using UnityEngine;
@@ -10,6 +10,11 @@ public sealed class EcsStartup : MonoBehaviour
     private IProtoSystems _systems;
     private InputSystem_Actions actions;
     [SerializeField] private MouseSelector mouseSelector;
+    [SerializeField] private UIEvents uiEvents;
+    [SerializeField] private GameObject aiBuildingPrefab;
+    [SerializeField] private Transform aiPlatform;
+    [SerializeField] private Vector2Int aiBuildGridPos = new Vector2Int(6, 12);
+    [SerializeField] private float aiBuildY = 1.54f;
 
     private void Awake()
     {
@@ -18,18 +23,26 @@ public sealed class EcsStartup : MonoBehaviour
         var playerID = new ThisPlayerID() { ID = 1 };
 
         CommandQueue fullQueue = new CommandQueue();
-        InstanceQueue = fullQueue; 
+        InstanceQueue = fullQueue;
         ICommandAdder adder = fullQueue;
         ICommandPopper popper = fullQueue;
         actions = new();
         actions.Enable();
 
+        float buildY = aiPlatform != null
+            ? aiPlatform.position.y + aiPlatform.lossyScale.y * 0.5f
+            : aiBuildY;
+
         _systems = new ProtoSystems(world)
             .AddModule(new AutoInjectModule(true))
+
             .AddService(playerID)
             .AddService(adder, typeof(ICommandAdder))
             .AddService(popper, typeof(ICommandPopper))
             .AddService(actions, typeof(InputSystem_Actions))
+
+            .AddService(uiEvents)
+
             .AddService(mouseSelector)
             .InitHere<MouseSelector>()
             .AddService(new SelectionManager())
@@ -40,21 +53,36 @@ public sealed class EcsStartup : MonoBehaviour
             .AddService(new BuildingData())
             .AddService(new PathfindingService())
             .AddService(new BuildingEvents())
-            .AddModule(new MovementModule())
+
+            .AddModule(new MovementModule()) 
             .AddModule(new UnityModule())
             .AddModule(new CameraMovementModule())
             .AddModule(new CubeRotationModule())
             .AddModule(new UnityUpdateModule())
 
-
             .AddSystem(new ProductionSystem())
             .AddSystem(new ConsumptionSystem())
-
-            .AddSystem(new OppositionAISystem());
+            .AddSystem(new OppositionAISystem(aiBuildingPrefab, aiBuildGridPos, buildY)) 
+            .AddSystem(new CommandExecuteSystem());
 
         CreatePlayer(1);
         CreatePlayer(2);
         _systems.Init();
+
+        var aspect = _systems.World().Aspect<GameAspect>();
+
+        ref var aiTag = ref aspect.AIAgents.NewEntity(out var aiEntity);
+        aiTag = new AIAgentComponent { AgentId = 1 };
+
+        ref var aiState = ref aspect.AIStates.Add(aiEntity);
+        aiState = new AIStateComponent
+        {
+            WoodAmount = 0,
+            HasWood = false,
+            HasBuilt = false,
+            ActionTimer = 0f,
+            CurrentAction = ""
+        };
 
         PrefabDatabase.Init();
     }
@@ -64,7 +92,9 @@ public sealed class EcsStartup : MonoBehaviour
         var aspect = _systems.World().Aspect<GameAspect>();
         ref var tag = ref aspect.Players.NewEntity(out var player);
         ref var inv = ref aspect.Inventories.Add(player);
-        tag.ID = id;
+
+        tag.ID = id; 
+
         inv.Wood = 0;
         inv.Coal = 0;
         inv.Food = 0;

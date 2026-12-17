@@ -11,6 +11,7 @@ public class BuildingPlacementController : IProtoInitService
 
     private GameObject _prefabToBuild;
     private GameObject _ghostObject;
+    private int _currentOwnerId = 1;
 
     [DI] private ICommandAdder _adder;
     private Camera _mainCamera; // или брать Camera.main внутри
@@ -22,9 +23,10 @@ public class BuildingPlacementController : IProtoInitService
         _mainCamera = Camera.main;
     }
 
-    public void StartPlacement(GameObject prefab)
+    public void StartPlacement(GameObject prefab, int ownerId = 1)
     {
         _prefabToBuild = prefab;
+        _currentOwnerId = ownerId;
 
         if (_ghostObject != null) Object.Destroy(_ghostObject);
 
@@ -112,7 +114,7 @@ public class BuildingPlacementController : IProtoInitService
 
         if (!BuildingGridManager.Instance.IsAreaFree(gridPos, sizeX, sizeZ)) return;
 
-        _adder.Add(new PlaceBuildingCommand(gridPos, _prefabToBuild, hit.point.y));
+        _adder.Add(new PlaceBuildingCommand(gridPos, _prefabToBuild, hit.point.y, _currentOwnerId));
         BuildingGridManager.Instance.OccupyArea(gridPos, sizeX, sizeZ);
 
         Cancel();
