@@ -9,13 +9,22 @@ using UnityEngine;
 public enum AIActionType
 {
     GatherWood,
-    PlaceBuilding
+    PlaceBuilding,
+    PlaceWorker,
+    LetWorkerWorks
 }
 
 public sealed class OppositionAISystem : IProtoInitSystem, IProtoRunSystem
 {
     [DI] private GameAspect _aspect = null!;
     [DI] private ICommandAdder _commandAdder = null!;
+    [DI] private UnityUpdateAspect _updateAspect = null!;
+    [DI] private MovementAspect _movementAspect = null!;
+    [DI] private BuildingGridManager _buildingGridManager = null!;
+
+    private ProtoPackedEntityWithWorld unit;
+    private ProtoPackedEntityWithWorld ware = new ProtoPackedEntityWithWorld() { Gen = -2 };
+    private ProtoPackedEntityWithWorld trade;
 
     private readonly GameObject? _defaultBuildingPrefab;
     private readonly Vector2Int _defaultBuildPos;
@@ -47,7 +56,9 @@ public sealed class OppositionAISystem : IProtoInitSystem, IProtoRunSystem
         _sensors.Add(new ResourceAndBuildSensor());
 
         RegisterAction(AIActionType.GatherWood, new GatherWoodGoapAction());
-        RegisterAction(AIActionType.PlaceBuilding, new PlaceBuildingGoapAction(_defaultBuildingPrefab, _defaultBuildPos, _defaultY));
+        RegisterAction(AIActionType.PlaceBuilding, new PlaceBuildingGoapAction(_defaultBuildingPrefab, _defaultBuildPos, _defaultY, _buildingGridManager));
+        RegisterAction(AIActionType.PlaceWorker, new PlaceWorkerGoapAction());
+        RegisterAction(AIActionType.LetWorkerWorks, new LetWorkerWorksGoapAction(new(), new(), new()));
     }
 
     public void RegisterAction(AIActionType type, IGoapCommandAction action)
@@ -84,9 +95,50 @@ public sealed class OppositionAISystem : IProtoInitSystem, IProtoRunSystem
                 sensor.CollectState(entity, _aspect, agent.State);
             }
 
-            UpdateGoals(agent, entity);
+            
+            agent.State.TryGetValue("hasBuilt", out var hasBuiltObj);
+            bool hasBuilt = hasBuiltObj is true;
+            if (ware.Gen == -2 && hasBuilt)
+            {
+                foreach (var ent in _updateAspect.TransformDataIterator)
+                {
+                    if (_movementAspect.CarryComponentPool.Has(ent))
+                    {
+                        ref var own = ref _aspect.OwnerComponents.Get(ent);
+                        if (own.OwnerID == agentComp.AgentId)
+                        {
+                            unit = _world.PackEntityWithWorld(ent);
+                            continue;
+                        }
+                    }
+                    if (_aspect.BuildingTagPool.Has(ent))
+                    {
+                        ref var own = ref _aspect.OwnerComponents.Get(ent);
+                        if (own.OwnerID == agentComp.AgentId)
+                        {
+                            if (_aspect.TradeBasePool.Has(ent))
+                            { trade = _world.PackEntityWithWorld(ent); continue; }
+                            else
+                            { ware = _world.PackEntityWithWorld(ent); continue; }                      
+                        }
+                    }
+                }
 
-            if (agent.State.TryGetValue("hasBuilt", out var builtObj) && builtObj is true)
+                if (ware.Gen == -2) continue;
+                else 
+                { 
+                    RegisterAction(AIActionType.LetWorkerWorks, new LetWorkerWorksGoapAction(unit, ware, trade));
+                    var act = CreateAgent(agentComp.AgentId, entity).Actions;
+                    agent.Actions = act;
+                }
+                
+            }
+
+
+
+            UpdateGoals(agent, entity);
+            
+            if (agent.State.TryGetValue("letWorkerWorks", out var builtObj) && builtObj is true)
             {
                 agent.ClearPlan();
                 agent.IsBusy = false;
@@ -121,9 +173,13 @@ public sealed class OppositionAISystem : IProtoInitSystem, IProtoRunSystem
 
         agent.State.TryGetValue("hasWood", out var hasWoodObj);
         agent.State.TryGetValue("hasBuilt", out var hasBuiltObj);
+        agent.State.TryGetValue("hasWorker", out var hasWorkerObj);
+        agent.State.TryGetValue("letWorkerWorks", out var isWorkerWorksObj);
 
         bool hasWood = hasWoodObj is true;
         bool hasBuilt = hasBuiltObj is true;
+        bool isWorkerWorks = isWorkerWorksObj is true;
+        bool hasWorker = hasWorkerObj is true;
 
         if (!hasWood)
         {
@@ -132,11 +188,25 @@ public sealed class OppositionAISystem : IProtoInitSystem, IProtoRunSystem
                 desiredState: new Dictionary<string, bool> { { "hasWood", true } }
             ));
         }
-        else if (hasWood && !hasBuilt)
+        else if (hasWood && !hasWorker)
+        {
+            agent.Goals.Add(new ExtremeGoal(
+                name: "PlaceWorker",
+                desiredState: new Dictionary<string, bool> { { "hasWorker", true } }
+            ));
+        }
+        else if (hasWorker && !hasBuilt)
         {
             agent.Goals.Add(new ExtremeGoal(
                 name: "BuildGoal",
                 desiredState: new Dictionary<string, bool> { { "hasBuilt", true } }
+            ));
+        }
+        else if (hasBuilt && !isWorkerWorks)
+        {
+            agent.Goals.Add(new ExtremeGoal(
+                name: "LetWorkerWorks",
+                desiredState: new Dictionary<string, bool> { { "letWorkerWorks", true } }
             ));
         }
     }
@@ -156,6 +226,7 @@ public sealed class OppositionAISystem : IProtoInitSystem, IProtoRunSystem
         if (progress.Elapsed < progress.RequiredDuration)
             return;
 
+        
         if (Enum.TryParse<AIActionType>(progress.ActiveActionName, out var actionType) && _actionRegistry.TryGetValue(actionType, out var action))
         {
             action.CompleteAction(entity, _aspect);

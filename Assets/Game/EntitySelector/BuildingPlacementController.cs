@@ -20,6 +20,7 @@ public class BuildingPlacementController : IProtoInitService
     [DI] private GameAspect aspect;
     [DI] private SelectionManager selectionManager;
     [DI] private BuildingGridManager gridManager;
+    [DI] private UIEvents uiEvents;
     private Camera _mainCamera; // или брать Camera.main внутри
 
     public bool IsPlacing => _prefabToBuild != null && _ghostObject != null;
@@ -148,9 +149,13 @@ public class BuildingPlacementController : IProtoInitService
 
             ref var inv = ref aspect.Inventories.Get(player);
             var canPay = inv.Money >= component.Price;
+
             Debug.Log($"Current money: {inv.Money}, current price: {component.Price}, {canPay}");
             if (canPay)
+            {
                 inv.Money -= component.Price;
+                uiEvents.OnUpdateMoney.Invoke(inv.Money);
+            }
             return canPay;
         }
         return false;

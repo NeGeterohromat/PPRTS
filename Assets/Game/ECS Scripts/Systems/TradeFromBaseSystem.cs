@@ -5,7 +5,9 @@ using UnityEngine;
 public class TradeFromBaseSystem : IProtoRunSystem
 {
     [DI] private GameAspect _aspect;
+    [DI] private UIEvents uiEvents;
     [DI] private PriceCreator priceCreator;
+    [DI] private ThisPlayerID playerID;
 
     public void Run()
     {
@@ -30,11 +32,9 @@ public class TradeFromBaseSystem : IProtoRunSystem
                 inv.Money += priceCreator.GetCurrentPrice(ResourceType.Steel) * trade.Steel;
                 inv.Money += priceCreator.GetCurrentPrice(ResourceType.Wood) * trade.Wood;
 
-                inv.Coal = 0;
-                inv.Food = 0;
-                inv.Gas = 0;
-                inv.Oil = 0;
-                inv.Wood = 0;
+
+                if (p.ID == playerID.ID)
+                    uiEvents.OnUpdateMoney.Invoke(inv.Money);
 
                 _aspect.NeedTradeBaseUpdateEventPool.Del(entity);
 

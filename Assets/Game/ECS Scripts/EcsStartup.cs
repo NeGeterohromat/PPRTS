@@ -18,6 +18,8 @@ public sealed class EcsStartup : MonoBehaviour
 
     private void Awake()
     {
+        PrefabDatabase.Init();
+
         ProtoWorld world = new ProtoWorld(new BaseAspect());
 
         var playerID = new ThisPlayerID() { ID = 1 };
@@ -31,7 +33,7 @@ public sealed class EcsStartup : MonoBehaviour
         var buildingGridManager = new BuildingGridManager();
 
         float buildY = aiPlatform != null
-            ? aiPlatform.position.y + aiPlatform.lossyScale.y * 0.5f
+            ? aiPlatform.position.y
             : aiBuildY;
 
         _systems = new ProtoSystems(world)
@@ -70,14 +72,16 @@ public sealed class EcsStartup : MonoBehaviour
             .AddSystem(new BuildingProcessSystem())
             .AddSystem(new TradeFromBaseSystem())
 
-            .AddSystem(new OppositionAISystem(aiBuildingPrefab, aiBuildGridPos, buildY));
+            .AddSystem(new OppositionAISystem(aiBuildingPrefab, aiBuildGridPos, buildY))
+            
+            .AddSystem(new VictoryConditionCheckSystem(110_000));
 
         _systems.Init();
 
         var aspect = _systems.World().Aspect<GameAspect>();
 
         ref var aiTag = ref aspect.AIAgents.NewEntity(out var aiEntity);
-        aiTag = new AIAgentComponent { AgentId = 1 };
+        aiTag = new AIAgentComponent { AgentId = 2 };
 
         ref var aiState = ref aspect.AIStates.Add(aiEntity);
         aiState = new AIStateComponent
@@ -88,8 +92,6 @@ public sealed class EcsStartup : MonoBehaviour
             ActionTimer = 0f,
             CurrentAction = ""
         };
-
-        PrefabDatabase.Init();
 
         CreatePlayer(1, adder, new Vector2Int(18, 18), mouseSelector.GridSize, 0, buildingGridManager);
         CreatePlayer(2, adder, new Vector2Int(105, 105), mouseSelector.GridSize, 0, buildingGridManager);

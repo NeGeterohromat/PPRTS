@@ -67,6 +67,8 @@ public class ProductionSystem : IProtoInitSystem, IProtoRunSystem
                                 isResourseMined = true;
                                 inv.Wood += prod.BaseRate;
                                 ware.CurrentAmount += prod.BaseRate;
+
+                                if (p.ID == playerID.ID) _uiEvents.OnUpdateWood.Invoke(inv.Wood);
                             }
                             break;
                         case ResourceType.Coal:
@@ -75,6 +77,8 @@ public class ProductionSystem : IProtoInitSystem, IProtoRunSystem
                                 isResourseMined = true;
                                 inv.Coal += prod.BaseRate;
                                 ware.CurrentAmount += prod.BaseRate;
+
+                                if (p.ID == playerID.ID) _uiEvents.OnUpdateCoal.Invoke(inv.Coal);
                             }
                             break;
                         //case ResourceType.Steel: inv.Steel += prod.BaseRate; break;
@@ -84,6 +88,8 @@ public class ProductionSystem : IProtoInitSystem, IProtoRunSystem
                                 isResourseMined = true;
                                 inv.Oil += prod.BaseRate;
                                 ware.CurrentAmount += prod.BaseRate;
+
+                                if (p.ID == playerID.ID) _uiEvents.OnUpdateOil.Invoke(inv.Oil);
                             }
                             break;
                         case ResourceType.Gas:
@@ -92,6 +98,8 @@ public class ProductionSystem : IProtoInitSystem, IProtoRunSystem
                                 isResourseMined = true;
                                 inv.Gas += prod.BaseRate;
                                 ware.CurrentAmount += prod.BaseRate;
+
+                                if (p.ID == playerID.ID) _uiEvents.OnUpdateGas.Invoke(inv.Gas);
                             }
                             break;
                     }

@@ -141,6 +141,8 @@ public struct AIAgentComponent
 
 public struct AIStateComponent
 {
+    public bool HasWorker;
+    public bool LetWorkerWorks;
     public bool HasWood;
     public int WoodAmount;
     public bool HasBuilt;

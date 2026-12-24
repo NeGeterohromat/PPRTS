@@ -43,13 +43,13 @@ public class BuildingUIController : MonoBehaviour
 
     public void SelectOilRig()
     {
-        _currentlySelectedPrefab = OilRigPrefab;
+        _currentlySelectedPrefab = PrefabDatabase.GetPrefab<BuildingType>((int)BuildingType.OilStation);
         ShowDetails("Нефтяная вышка", "Добыча нефти", "120/ч");
     }
 
     public void SelectGasRig()
     {
-        _currentlySelectedPrefab = GasRigPrefab;
+        _currentlySelectedPrefab = PrefabDatabase.GetPrefab<BuildingType>((int)BuildingType.GasStation);
         ShowDetails("Газовая вышка", "Добыча газа", "90/ч");
     }
 

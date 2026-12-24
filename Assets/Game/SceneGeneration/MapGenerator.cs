@@ -30,7 +30,7 @@ public class MapGenerator : MonoBehaviour
 
         // Рассчитываем количество плоскостей по одной оси
         // Формула: (128 * CellSize) / 10
-        int planesPerAxis = MapSizeInCells * cellSize / (int)PlaneSize;
+        int planesPerAxis = Mathf.CeilToInt(MapSizeInCells * cellSize / PlaneSize);
 
         if (planesPerAxis <= 0)
         {
