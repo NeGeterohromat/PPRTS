@@ -5,6 +5,7 @@ using UnityEngine;
 public class ResourceGeneratorAuthoring : WarehouseAuthoring
 {
     [Header("Настройки здания")]
+    public int OwnerId = 1;
     public ResourceType ResourceToProduce = ResourceType.Wood;
     public float BaseRate = 5f;
     public float CycleTime = 2f;

@@ -13,6 +13,7 @@ public class BuildingPlacementController : IProtoInitService
 
     private GameObject _prefabToBuild;
     private GameObject _ghostObject;
+    private int _currentOwnerId = 1;
 
     [DI] private ICommandAdder _adder;
     [DI] private ThisPlayerID _playerID;
@@ -28,9 +29,10 @@ public class BuildingPlacementController : IProtoInitService
         _mainCamera = Camera.main;
     }
 
-    public void StartPlacement(GameObject prefab)
+    public void StartPlacement(GameObject prefab, int ownerId = 1)
     {
         _prefabToBuild = prefab;
+        _currentOwnerId = ownerId;
 
         if (_ghostObject != null) Object.Destroy(_ghostObject);
 

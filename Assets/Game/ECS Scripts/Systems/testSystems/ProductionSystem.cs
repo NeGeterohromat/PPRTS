@@ -7,6 +7,8 @@ public class ProductionSystem : IProtoInitSystem, IProtoRunSystem
 {
     [DI] private GameAspect _aspect;
     [DI] private UnityUpdateAspect _updateAspect;
+    [DI] private UIEvents _uiEvents;
+
     private ProtoIt _producers;
     private ProtoIt _players;
     [DI] private ThisPlayerID playerID;
@@ -39,6 +41,13 @@ public class ProductionSystem : IProtoInitSystem, IProtoRunSystem
             if (prod.Progress >= prod.CycleTime)
             {
                 prod.Progress -= prod.CycleTime;
+
+                int ownerId = 1;
+                if (_aspect.OwnerComponents.Has(entity))
+                {
+                    ref var owner = ref _aspect.OwnerComponents.Get(entity);
+                    ownerId = owner.OwnerID; 
+                }
 
                 foreach (var player in _players)
                 {

@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 using Leopotam.EcsProto.Unity;
@@ -21,6 +21,10 @@ public class GameAspect : ProtoAspectInject
 
     public ProtoPool<PlayerTagComponent> Players;
     public ProtoPool<PlayerInventoryComponent> Inventories;
+
+    public ProtoPool<AIAgentComponent> AIAgents;
+    public ProtoPool<AIStateComponent> AIStates;
+    public ProtoPool<AICommandProgressComponent> CommandProgresses;
     public ProtoPool<OwnerComponent> OwnerComponents;
 
     public ProtoIt PlayerIterator = new(new[] { typeof(PlayerTagComponent), typeof(PlayerInventoryComponent) });
@@ -128,4 +132,46 @@ public enum ResourceType
     Food,
     Oil, 
     Gas
+}
+
+public struct AIAgentComponent
+{
+    public int AgentId;
+}
+
+public struct AIStateComponent
+{
+    public bool HasWood;
+    public int WoodAmount;
+    public bool HasBuilt;
+    public float ActionTimer;
+    public string CurrentAction;
+}
+
+public enum AIExecutionPhase
+{
+    Idle,
+    ExecutingCommand
+}
+
+public struct AICommandProgressComponent
+{
+    public AIExecutionPhase Phase;
+    public string ActiveActionName;
+    public float Elapsed;
+    public float RequiredDuration;
+    public float PlanCooldown;
+}
+
+public struct MoveUnitCommand
+{
+    public float TargetX;
+    public float TargetY;
+}
+
+public struct ConstructBuildingCommand
+{
+    public ResourceType RequiredResource;
+    public float X;
+    public float Y;
 }

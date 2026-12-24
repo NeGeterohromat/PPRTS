@@ -1,4 +1,4 @@
-using Leopotam.EcsProto;
+﻿using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -47,7 +47,7 @@ public class MouseSelector : MonoBehaviour, IProtoInitService
 
     public void StartPlacementMode(GameObject prefab)
     {
-        _buildingPlacement.StartPlacement(prefab);
+        _buildingPlacement.StartPlacement(prefab, _playerID.ID);
     }
 
     private void Update()
