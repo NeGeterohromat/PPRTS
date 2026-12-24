@@ -40,6 +40,6 @@ public class CheckCameraViewObjectsSystem : IProtoInitSystem, IProtoRunSystem
     private bool IsObjectVisible(Vector3 cameraPos, Vector3 objPos)
     {
         var diff = objPos - cameraPos;
-        return diff.z > -0.5 && diff.z < 15.5 && diff.x > -13.5 && diff.x < 18;
+        return diff.z > -5 && diff.z < 20 && diff.x > -20 && diff.x < 25;
     }
 }

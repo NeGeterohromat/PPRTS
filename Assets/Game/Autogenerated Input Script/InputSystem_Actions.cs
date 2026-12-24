@@ -199,6 +199,24 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""SetTakeFromGoal"",
+                    ""type"": ""Button"",
+                    ""id"": ""bb4d4e8b-ecbe-4091-97d2-d4dc3c5ce3ba"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""SetCarryIntoGoal"",
+                    ""type"": ""Button"",
+                    ""id"": ""64584c05-53a1-4bcf-a3cc-77dc61b30409"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -617,6 +635,28 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": "";Keyboard&Mouse"",
                     ""action"": ""CreateCircleEntity"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e2f7027b-3060-4bbf-ae6a-880c012affcf"",
+                    ""path"": ""<Keyboard>/t"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""SetTakeFromGoal"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""aea1fa8d-e359-4cb1-9475-d1a93137bb34"",
+                    ""path"": ""<Keyboard>/i"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""SetCarryIntoGoal"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1247,6 +1287,8 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         m_Player_ToggleRotate = m_Player.FindAction("ToggleRotate", throwIfNotFound: true);
         m_Player_MoveEntities = m_Player.FindAction("MoveEntities", throwIfNotFound: true);
         m_Player_CreateCircleEntity = m_Player.FindAction("CreateCircleEntity", throwIfNotFound: true);
+        m_Player_SetTakeFromGoal = m_Player.FindAction("SetTakeFromGoal", throwIfNotFound: true);
+        m_Player_SetCarryIntoGoal = m_Player.FindAction("SetCarryIntoGoal", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -1353,6 +1395,8 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_ToggleRotate;
     private readonly InputAction m_Player_MoveEntities;
     private readonly InputAction m_Player_CreateCircleEntity;
+    private readonly InputAction m_Player_SetTakeFromGoal;
+    private readonly InputAction m_Player_SetCarryIntoGoal;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -1412,6 +1456,14 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/CreateCircleEntity".
         /// </summary>
         public InputAction @CreateCircleEntity => m_Wrapper.m_Player_CreateCircleEntity;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/SetTakeFromGoal".
+        /// </summary>
+        public InputAction @SetTakeFromGoal => m_Wrapper.m_Player_SetTakeFromGoal;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/SetCarryIntoGoal".
+        /// </summary>
+        public InputAction @SetCarryIntoGoal => m_Wrapper.m_Player_SetCarryIntoGoal;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1474,6 +1526,12 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @CreateCircleEntity.started += instance.OnCreateCircleEntity;
             @CreateCircleEntity.performed += instance.OnCreateCircleEntity;
             @CreateCircleEntity.canceled += instance.OnCreateCircleEntity;
+            @SetTakeFromGoal.started += instance.OnSetTakeFromGoal;
+            @SetTakeFromGoal.performed += instance.OnSetTakeFromGoal;
+            @SetTakeFromGoal.canceled += instance.OnSetTakeFromGoal;
+            @SetCarryIntoGoal.started += instance.OnSetCarryIntoGoal;
+            @SetCarryIntoGoal.performed += instance.OnSetCarryIntoGoal;
+            @SetCarryIntoGoal.canceled += instance.OnSetCarryIntoGoal;
         }
 
         /// <summary>
@@ -1521,6 +1579,12 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @CreateCircleEntity.started -= instance.OnCreateCircleEntity;
             @CreateCircleEntity.performed -= instance.OnCreateCircleEntity;
             @CreateCircleEntity.canceled -= instance.OnCreateCircleEntity;
+            @SetTakeFromGoal.started -= instance.OnSetTakeFromGoal;
+            @SetTakeFromGoal.performed -= instance.OnSetTakeFromGoal;
+            @SetTakeFromGoal.canceled -= instance.OnSetTakeFromGoal;
+            @SetCarryIntoGoal.started -= instance.OnSetCarryIntoGoal;
+            @SetCarryIntoGoal.performed -= instance.OnSetCarryIntoGoal;
+            @SetCarryIntoGoal.canceled -= instance.OnSetCarryIntoGoal;
         }
 
         /// <summary>
@@ -1916,6 +1980,20 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnCreateCircleEntity(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "SetTakeFromGoal" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnSetTakeFromGoal(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "SetCarryIntoGoal" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnSetCarryIntoGoal(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.

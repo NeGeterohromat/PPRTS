@@ -1,0 +1,151 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &6239596410529628484
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 6945956143022649239, guid: 26850f5a307e05d4f8c22dc61b2dda31, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 4.05053
+      objectReference: {fileID: 0}
+    - target: {fileID: 6945956143022649239, guid: 26850f5a307e05d4f8c22dc61b2dda31, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.37018
+      objectReference: {fileID: 0}
+    - target: {fileID: 6945956143022649239, guid: 26850f5a307e05d4f8c22dc61b2dda31, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.52818
+      objectReference: {fileID: 0}
+    - target: {fileID: 6945956143022649239, guid: 26850f5a307e05d4f8c22dc61b2dda31, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6945956143022649239, guid: 26850f5a307e05d4f8c22dc61b2dda31, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6945956143022649239, guid: 26850f5a307e05d4f8c22dc61b2dda31, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6945956143022649239, guid: 26850f5a307e05d4f8c22dc61b2dda31, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6945956143022649239, guid: 26850f5a307e05d4f8c22dc61b2dda31, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6945956143022649239, guid: 26850f5a307e05d4f8c22dc61b2dda31, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6945956143022649239, guid: 26850f5a307e05d4f8c22dc61b2dda31, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7641946574469097586, guid: 26850f5a307e05d4f8c22dc61b2dda31, type: 3}
+      propertyPath: m_Name
+      value: ProductionBuilding Base Variant
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 8643988663226217625, guid: 26850f5a307e05d4f8c22dc61b2dda31, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7641946574469097586, guid: 26850f5a307e05d4f8c22dc61b2dda31, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2345727152586697643}
+  m_SourcePrefab: {fileID: 100100000, guid: 26850f5a307e05d4f8c22dc61b2dda31, type: 3}
+--- !u!1 &4367042533039384886 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7641946574469097586, guid: 26850f5a307e05d4f8c22dc61b2dda31, type: 3}
+  m_PrefabInstance: {fileID: 6239596410529628484}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2345727152586697643
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4367042533039384886}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff6bc48074ccf524e9e10fafda4d71f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResourceGeneratorAuthoring
+  _worldName: 
+  _authoringType: 0
+  _destroyAfterAuthoring: 0
+  Components:
+  - rid: 2512193038907080765
+  - rid: 2512193038907080766
+  - rid: 2512193038907080767
+  - rid: 7766260245532770369
+  - rid: 7766260245532770372
+  - rid: 7766260266294575166
+  - rid: 6269121811517014088
+  - rid: 6269121811517014091
+  - rid: 6269121811517014094
+  - rid: 6269121811517014096
+  MaxResourceAmount: 40
+  ResourceToProduce: 0
+  BaseRate: 5
+  CycleTime: 2
+  references:
+    version: 2
+    RefIds:
+    - rid: 2512193038907080765
+      type: {class: PositionComponent, ns: , asm: Assembly-CSharp}
+      data:
+        X: 0
+        Y: 0
+    - rid: 2512193038907080766
+      type: {class: BuildingHealthComponent, ns: , asm: Assembly-CSharp}
+      data:
+        Current: 0
+        Max: 0
+    - rid: 2512193038907080767
+      type: {class: ProductionComponent, ns: , asm: Assembly-CSharp}
+      data:
+        OutputResource: 0
+        BaseRate: 0
+        Progress: 0
+        CycleTime: 0
+    - rid: 6269121811517014088
+      type: {class: GameObjectComponent, ns: , asm: Assembly-CSharp}
+      data:
+        Obj: {fileID: 4367042533039384886}
+    - rid: 6269121811517014091
+      type: {class: BuildingTagComponent, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 6269121811517014094
+      type: {class: WarehouseComponent, ns: , asm: Assembly-CSharp}
+      data:
+        Resourse: 0
+        CurrentAmount: 0
+        MaxAmount: 0
+    - rid: 6269121811517014096
+      type: {class: TransformDataComponent, ns: , asm: Assembly-CSharp}
+      data:
+        Position: {x: 0, y: 0, z: 0}
+        Rotation: {x: 0, y: 0, z: 0, w: 0}
+    - rid: 7766260245532770369
+      type: {class: PlacableBuildingComponent, ns: , asm: Assembly-CSharp}
+      data:
+        Price: 18000
+    - rid: 7766260245532770372
+      type: {class: OwnerComponent, ns: , asm: Assembly-CSharp}
+      data:
+        OwnerID: 0
+    - rid: 7766260266294575166
+      type: {class: InBuildingProcessTagComponent, ns: , asm: Assembly-CSharp}
+      data:
+        ProcessTime: 0
+        CurrentProgress: 0
+        TimeForOneBuilder: 20
+        isBuildersCame: 0

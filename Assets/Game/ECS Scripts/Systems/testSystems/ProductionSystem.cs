@@ -1,18 +1,21 @@
 ﻿using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
+using Leopotam.EcsProto.Unity;
 using UnityEngine;
 
 public class ProductionSystem : IProtoInitSystem, IProtoRunSystem
 {
     [DI] private GameAspect _aspect;
+    [DI] private UnityUpdateAspect _updateAspect;
     [DI] private UIEvents _uiEvents;
 
     private ProtoIt _producers;
     private ProtoIt _players;
+    [DI] private ThisPlayerID playerID;
 
     public void Init(IProtoSystems systems)
     {
-        _producers = new ProtoIt(new[] { typeof(ProductionComponent), typeof(BuildingHealthComponent) });
+        _producers = new ProtoIt(new[] { typeof(ProductionComponent), typeof(BuildingHealthComponent), typeof(OwnerComponent), typeof(WarehouseComponent) });
         _producers.Init(systems.World());
 
         _players = new ProtoIt(new[] { typeof(PlayerTagComponent), typeof(PlayerInventoryComponent) });
@@ -25,8 +28,11 @@ public class ProductionSystem : IProtoInitSystem, IProtoRunSystem
 
         foreach (ProtoEntity entity in _producers)
         {
+            if (_aspect.InBuildingProcessTagPool.Has(entity)) continue;
+
             ref var prod = ref _aspect.Productions.Get(entity);
             ref var health = ref _aspect.BuildingHealths.Get(entity);
+            ref var ware = ref _aspect.WarehousePool.Get(entity);
 
             if (health.Current <= 0) continue;
 
@@ -45,36 +51,55 @@ public class ProductionSystem : IProtoInitSystem, IProtoRunSystem
 
                 foreach (var player in _players)
                 {
-                    ref var playerTag = ref _aspect.Players.Get(player);
+                    ref var p = ref _aspect.Players.Get(player);
+                    ref var owner = ref _aspect.OwnerComponents.Get(entity);
+                    if (p.ID != owner.OwnerID) continue;
 
-                    if (playerTag.ID == ownerId)
+                    ref var inv = ref _aspect.Inventories.Get(player);
+
+                    var isResourseMined = false;
+
+                    switch (prod.OutputResource)
                     {
-                        ref var inv = ref _aspect.Inventories.Get(player);
-
-                        switch (prod.OutputResource)
-                        {
-                            case ResourceType.Wood:
+                        case ResourceType.Wood:
+                            if (ware.CurrentAmount + prod.BaseRate <= ware.MaxAmount)
+                            {
+                                isResourseMined = true;
                                 inv.Wood += prod.BaseRate;
-                                if (ownerId == 1 && _uiEvents != null) _uiEvents.OnUpdateWood.Invoke(inv.Wood);
-                                break;
-                            case ResourceType.Coal:
+                                ware.CurrentAmount += prod.BaseRate;
+                            }
+                            break;
+                        case ResourceType.Coal:
+                            if (ware.CurrentAmount + prod.BaseRate <= ware.MaxAmount)
+                            {
+                                isResourseMined = true;
                                 inv.Coal += prod.BaseRate;
-                                if (ownerId == 1 && _uiEvents != null) _uiEvents.OnUpdateCoal.Invoke(inv.Coal);
-                                break;
-                            case ResourceType.Oil:
+                                ware.CurrentAmount += prod.BaseRate;
+                            }
+                            break;
+                        //case ResourceType.Steel: inv.Steel += prod.BaseRate; break;
+                        case ResourceType.Oil:
+                            if (ware.CurrentAmount + prod.BaseRate <= ware.MaxAmount)
+                            {
+                                isResourseMined = true;
                                 inv.Oil += prod.BaseRate;
-                                if (ownerId == 1 && _uiEvents != null) _uiEvents.OnUpdateOil.Invoke(inv.Oil);
-                                break;
-                            case ResourceType.Gas:
+                                ware.CurrentAmount += prod.BaseRate;
+                            }
+                            break;
+                        case ResourceType.Gas:
+                            if (ware.CurrentAmount + prod.BaseRate <= ware.MaxAmount)
+                            {
+                                isResourseMined = true;
                                 inv.Gas += prod.BaseRate;
-                                if (ownerId == 1 && _uiEvents != null) _uiEvents.OnUpdateGas.Invoke(inv.Gas);
-                                break;
-                        }
-
-                        Debug.Log($"[ProductionSystem] Игрок {ownerId} получил {prod.BaseRate} {prod.OutputResource}.");
-
-                        break; 
+                                ware.CurrentAmount += prod.BaseRate;
+                            }
+                            break;
                     }
+                    if (isResourseMined)
+                        Debug.Log($"[Сбор] Здание добыло {prod.BaseRate} {prod.OutputResource}. " +
+                              $"В инвентаре: Нефть={inv.Oil}, Газ={inv.Gas}, Уголь={inv.Coal}");
+                    else
+                        Debug.Log($"У здания {prod.OutputResource} кончилось место во внутреннем хранилище");
                 }
             }
         }

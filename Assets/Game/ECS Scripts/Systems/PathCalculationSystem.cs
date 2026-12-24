@@ -25,6 +25,11 @@ public class PathCalculationSystem : IProtoRunSystem
                 goal.PathPoints = path;
                 goal.CurrentPathIndex = 0;
                 goal.IsPathCalculated = true;
+
+                if (_updateAspect.NeedUpdateAnimatorEventPool.Has(entity))
+                    _updateAspect.NeedUpdateAnimatorEventPool.Del(entity);
+                ref var ev = ref _updateAspect.NeedUpdateAnimatorEventPool.Add(entity);
+                ev.AnimationName = Animation.walk;
             }
             else
             {

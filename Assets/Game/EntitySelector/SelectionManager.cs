@@ -1,6 +1,8 @@
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
 using UnityEngine;
 using static UnityEngine.EventSystems.EventTrigger;
 
@@ -10,6 +12,7 @@ public class SelectionManager
 
     [DI] private UnityUpdateAspect _updateAspect;
     [DI] private GameAspect _gameAspect;
+    [DI] private MovementAspect _movementAspect;
     [DI] private ThisPlayerID _playerID;
     [DI] private ICommandAdder _adder;
 
@@ -29,6 +32,8 @@ public class SelectionManager
     public void AddHighlight(ProtoPackedEntityWithWorld packed)
     {
         if (!packed.TryUnpack(out _, out var e)) return;
+
+        if (_updateAspect.HasCommandTagPool.Has(e)) return;
 
         if (!_updateAspect.HighlightedTagPool.Has(e))
         {
@@ -69,9 +74,105 @@ public class SelectionManager
             _adder.Add(new ToggleRotatingCommand(e));
     }
 
-    public void MoveTo(Vector3 point)
+    public List<ProtoPackedEntityWithWorld> MoveTo(Vector3 point)
     {
+        List<ProtoPackedEntityWithWorld> res = new();
         foreach (var e in _highlights)
+        {
+            e.TryUnpack(out var _, out var entity);
+
+            if (_gameAspect.BuildingTagPool.Has(entity)) continue;
+
+            if (!_updateAspect.HasCommandTagPool.Has(entity))
+            {
+                ref var comm = ref _updateAspect.HasCommandTagPool.Add(entity);
+                comm.CommandType = CommandType.MoveTo;
+            }
+
             _adder.Add(new MoveEntityCommand(e, point, _playerID.ID));
+            res.Add(e);
+        }
+        Clear();
+        return res;
+    }
+
+    public List<ProtoPackedEntityWithWorld> Build(Vector3 buildingPoint)
+    {
+        List<ProtoPackedEntityWithWorld> res = new();
+        foreach (var e in _highlights)
+        {
+            e.TryUnpack(out var _, out var entity);
+
+            if (_gameAspect.BuildingTagPool.Has(entity)) continue;
+
+            ref var comm = ref _updateAspect.HasCommandTagPool.Add(entity);
+            comm.CommandType = CommandType.Build;
+
+            _adder.Add(new MoveEntityCommand(e, buildingPoint, _playerID.ID));
+            res.Add(e);
+        }
+        Clear();
+        return res;
+    }
+
+    public void SetTakeFromGoal()
+    {
+        List<ProtoPackedEntityWithWorld> buildings = new();
+
+        foreach (var e in _highlights)
+        {
+            e.TryUnpack(out var _, out var entity);
+
+            if (_gameAspect.WarehousePool.Has(entity))
+            {
+                if (buildings.Count > 0) { Debug.Log("You can choose only 1 building as TakeFromGoal"); return; }
+
+                buildings.Add(e);
+            }
+        }
+
+        if (buildings.Count == 0) { Debug.Log("You must choose 1 building as TakeFromGoal"); return; }
+
+        foreach (var e in _highlights)
+        {
+            e.TryUnpack(out var _, out var entity);
+
+            if (_movementAspect.CarryComponentPool.Has(entity))
+            {
+                _adder.Add(new SetTakeFromGoalCommand(e,buildings.First()));
+            }
+        }
+        Clear();
+    }
+
+    public void SetCarryIntoGoal()
+    {
+        List<ProtoPackedEntityWithWorld> buildings = new();
+
+        foreach (var e in _highlights)
+        {
+            e.TryUnpack(out var _, out var entity);
+
+            if (_gameAspect.WarehousePool.Has(entity))
+            {
+                if (buildings.Count > 0) { Debug.Log("You can choose only 1 building as CarryIntoGoal"); return; }
+
+                buildings.Add(e);
+            }
+        }
+
+        if (buildings.Count == 0) { Debug.Log("You must choose 1 building as CarryIntoGoal"); return; }
+
+        foreach (var e in _highlights)
+        {
+            e.TryUnpack(out var _, out var entity);
+
+            if (_movementAspect.CarryComponentPool.Has(entity))
+            {
+                if (!_movementAspect.HasTakeFromGoalPool.Has(entity)) { Debug.Log("You must choose TakeFromGoal before CarryIntoGoal"); continue; }
+                _adder.Add(new SetCarryIntoGoalCommand(e, buildings.First()));
+            }
+        }
+        Clear();
     }
 }

@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6bc4510b9742fd40b4ffe8a88db4527, type: 3}
   m_Name: GasRig
   m_EditorClassIdentifier: Assembly-CSharp::BuildingToPrefab
-  Prefab: {fileID: 6257615634461742128, guid: 62ef7a8ad34044b4eadf89b5a6e25e2c, type: 3}
+  Prefab: {fileID: 2625266429891759167, guid: 3444e559c8b3b0748974f2ac8538cb35, type: 3}
   Type: 1

@@ -7,6 +7,7 @@ public class PathfindingService
 {
     private const float RandomDiffRadius = 0.1f; // постройка отступает от края клетки на 0.1
     [DI] MouseSelector mouseSelector;
+    [DI] private BuildingGridManager gridManager;
 
     //[DI] private BuildingData buildingData;
 
@@ -48,7 +49,7 @@ public class PathfindingService
         // Если хотя бы одна свободна — проход возможен.
         if (Mathf.Abs(dx) == 1 && Mathf.Abs(dz) == 1)
         {
-            var c1 = BuildingGridManager.Instance.GetDataInPosition(new Vector2Int(x1, z1));
+            var c1 = gridManager.GetDataInPosition(new Vector2Int(x1, z1));
             return !c1.isBuilding;
         }
 
@@ -70,8 +71,8 @@ public class PathfindingService
 
         if (dz == 0) // горизонтальное ребро
         {
-            var lower = BuildingGridManager.Instance.GetDataInPosition(new Vector2Int(x1, z1 - 1));
-            var upper = BuildingGridManager.Instance.GetDataInPosition(new Vector2Int(x1, z1));
+            var lower = gridManager.GetDataInPosition(new Vector2Int(x1, z1 - 1));
+            var upper = gridManager.GetDataInPosition(new Vector2Int(x1, z1));
             if (!lower.isBuilding || !upper.isBuilding) return true;
             // Обе заняты. Проверим, является ли граница внешней хотя бы для одной.
             // Если upper.isDownBorder == true, значит снизу от upper пусто или другая постройка? Нет, isDownBorder означает,
@@ -84,8 +85,8 @@ public class PathfindingService
         }
         else // вертикальное ребро (dx == 0)
         {
-            var left = BuildingGridManager.Instance.GetDataInPosition(new Vector2Int(x1 - 1, z1));
-            var right = BuildingGridManager.Instance.GetDataInPosition(new Vector2Int(x1, z1));
+            var left = gridManager.GetDataInPosition(new Vector2Int(x1 - 1, z1));
+            var right = gridManager.GetDataInPosition(new Vector2Int(x1, z1));
             if (!left.isBuilding || !right.isBuilding) return true;
             return right.isLeftBorder || left.isRightBorder;
         }
@@ -229,7 +230,7 @@ public class PathfindingService
 
         var cellWithoutRound = new Vector2(goal.x / CellLength, goal.y / CellLength);
         var cell = new Vector2Int(Mathf.FloorToInt(goal.x / CellLength), Mathf.FloorToInt(goal.y / CellLength));
-        var data = BuildingGridManager.Instance.GetDataInPosition(cell);
+        var data = gridManager.GetDataInPosition(cell);
         if (!data.isBuilding) return goal + randomShift;
 
         var res = goal;
@@ -238,8 +239,7 @@ public class PathfindingService
         foreach (var dir in LoopDirections(cellWithoutRound, 5))
         {
             var neighbor = cell + dir;
-            Debug.Log($"dir {dir} {neighbor}");
-            var nd = BuildingGridManager.Instance.GetDataInPosition(neighbor);
+            var nd = gridManager.GetDataInPosition(neighbor);
 
             if (Mathf.Abs(dir.x) == Mathf.Abs(dir.y))
             {
@@ -258,7 +258,6 @@ public class PathfindingService
                         dy = 0;
                     }
                     res = (neighbor + new Vector2(dx,dy)) * CellLength;
-                    Debug.Log($"res {res} , {dir * (new Vector2(-1f / Mathf.Abs(dir.x), -1f / Mathf.Abs(dir.y)))} , {neighbor + (dir * (new Vector2(-1f / dir.x, -1f / dir.y)))}");
                     break;
                 }
             }
@@ -354,11 +353,9 @@ public class PathfindingService
                     if (IsNodeInOneCellWithVector(start, lastNode)) break;
                 }
                 var b = IsNodeInOneCellWithVector(start, lastNode);
-                Debug.Log($"{b} {start} {lastNode.X} {lastNode.Z}");
                 if (!b)
                     path.Add(new Vector2(startV.X * CellLength, startV.Z * CellLength));
                 path.Reverse();
-                Debug.Log(string.Join(' ',path));
                 return path;
             }
 
@@ -394,7 +391,7 @@ public class PathfindingService
         var CellLength = mouseSelector.GridSize;
         var cell = new Vector2Int(Mathf.FloorToInt(vec.x / CellLength), Mathf.FloorToInt(vec.y / CellLength));
         // Если вектор попал внутрь здания, мы не будем пропусать ни один ход.
-        if (BuildingGridManager.Instance.GetDataInPosition(cell).isBuilding) return false;
+        if (gridManager.GetDataInPosition(cell).isBuilding) return false;
 
         var v1 = new Vertex(Mathf.CeilToInt(vec.x / CellLength), Mathf.CeilToInt(vec.y / CellLength));
         var v2 = new Vertex(Mathf.FloorToInt(vec.x / CellLength), Mathf.CeilToInt(vec.y / CellLength));

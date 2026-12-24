@@ -6,7 +6,7 @@ public class MovementSystem : IProtoRunSystem
 {
     [DI] private MovementAspect _aspect;
     [DI] private UnityUpdateAspect _updateAspect;
-    private float _speed = 0.5f; // настройте под вашу игру
+    private float _speed = 2f; // настройте под вашу игру
 
     public void Run()
     {
@@ -22,6 +22,16 @@ public class MovementSystem : IProtoRunSystem
             {
                 // Дошли до конца
                 _aspect.MovementGoalPool.Del(entity);
+
+                ref var comm = ref _updateAspect.HasCommandTagPool.Get(entity);
+                if (comm.CommandType == CommandType.MoveTo)
+                    _updateAspect.HasCommandTagPool.Del(entity);
+
+                if (_updateAspect.NeedUpdateAnimatorEventPool.Has(entity))
+                    _updateAspect.NeedUpdateAnimatorEventPool.Del(entity);
+                ref var ev = ref _updateAspect.NeedUpdateAnimatorEventPool.Add(entity);
+                ev.AnimationName = Animation.idle;
+
                 continue;
             }
 

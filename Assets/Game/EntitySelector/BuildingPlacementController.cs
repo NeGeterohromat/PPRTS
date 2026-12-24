@@ -1,12 +1,14 @@
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
+using Leopotam.EcsProto.Unity;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class BuildingPlacementController : IProtoInitService
 {
     [Header("Настройки сетки")]
-    public float GridSize = 1.0f;
+    public float GridSize;
     public LayerMask GroundLayer;
 
     private GameObject _prefabToBuild;
@@ -14,6 +16,10 @@ public class BuildingPlacementController : IProtoInitService
     private int _currentOwnerId = 1;
 
     [DI] private ICommandAdder _adder;
+    [DI] private ThisPlayerID _playerID;
+    [DI] private GameAspect aspect;
+    [DI] private SelectionManager selectionManager;
+    [DI] private BuildingGridManager gridManager;
     private Camera _mainCamera; // или брать Camera.main внутри
 
     public bool IsPlacing => _prefabToBuild != null && _ghostObject != null;
@@ -35,7 +41,7 @@ public class BuildingPlacementController : IProtoInitService
         foreach (var col in _ghostObject.GetComponentsInChildren<Collider>())
             Object.Destroy(col);
 
-        var authoring = _ghostObject.GetComponent<ResourceGeneratorAuthoring>();
+        var authoring = _ghostObject.GetComponent<ProtoUnityAuthoring>();
         if (authoring != null) Object.Destroy(authoring);
 
         SetGhostColor(_ghostObject, new Color(1f, 1f, 1f, 0.5f));
@@ -85,7 +91,7 @@ public class BuildingPlacementController : IProtoInitService
 
             _ghostObject.transform.position = ghostPos;
 
-            if (BuildingGridManager.Instance.IsAreaFree(gridPos, sizeX, sizeZ))
+            if (gridManager.IsAreaFree(gridPos, sizeX, sizeZ))
                 SetGhostColor(_ghostObject, new Color(0f, 1f, 0f, 0.5f));
             else
                 SetGhostColor(_ghostObject, new Color(1f, 0f, 0f, 0.5f));
@@ -112,12 +118,42 @@ public class BuildingPlacementController : IProtoInitService
         int sizeX = gridData != null ? gridData.GridSize.x : 1;
         int sizeZ = gridData != null ? gridData.GridSize.y : 1;
 
-        if (!BuildingGridManager.Instance.IsAreaFree(gridPos, sizeX, sizeZ)) return;
+        if (!gridManager.IsAreaFree(gridPos, sizeX, sizeZ)) return;
 
-        _adder.Add(new PlaceBuildingCommand(gridPos, _prefabToBuild, hit.point.y, _currentOwnerId));
-        BuildingGridManager.Instance.OccupyArea(gridPos, sizeX, sizeZ);
+        if (!TryPlayerPayPrice()) { Cancel(); return; }
+
+        var builders = selectionManager.Build(hit.point);
+
+        if (builders.Count == 0) { Debug.Log("0 builders are selected"); Cancel(); return; }
+
+        _adder.Add(new PlaceBuildingCommand(gridPos, GridSize, _prefabToBuild, hit.point.y, _playerID.ID, false, builders.ToArray()));
+
+        Debug.Log($"hit {hit.point}");
+
+        gridManager.OccupyArea(gridPos, sizeX, sizeZ);
 
         Cancel();
+    }
+
+    private bool TryPlayerPayPrice()
+    {
+        var component = (PlacableBuildingComponent)_prefabToBuild.GetComponent<ProtoUnityAuthoring>()
+            .Components
+            .First(c => c.GetType() == typeof(PlacableBuildingComponent));
+
+        foreach (var player in aspect.PlayerIterator)
+        {
+            ref var p = ref aspect.Players.Get(player);
+            if (p.ID != _playerID.ID) continue;
+
+            ref var inv = ref aspect.Inventories.Get(player);
+            var canPay = inv.Money >= component.Price;
+            Debug.Log($"Current money: {inv.Money}, current price: {component.Price}, {canPay}");
+            if (canPay)
+                inv.Money -= component.Price;
+            return canPay;
+        }
+        return false;
     }
 
     private void SetGhostColor(GameObject obj, Color color)

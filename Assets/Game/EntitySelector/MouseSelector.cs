@@ -41,6 +41,8 @@ public class MouseSelector : MonoBehaviour, IProtoInitService
         _actions.Player.ToggleRotate.performed += OnToggleRotate;
         _actions.Player.MoveEntities.performed += OnMoveEntities;
         _actions.Player.CreateCircleEntity.performed += OnCreateCircleEntity;
+        _actions.Player.SetCarryIntoGoal.performed += OnSetCarryIntoGoal;
+        _actions.Player.SetTakeFromGoal.performed += OnSetTakeFromGoal;
     }
 
     public void StartPlacementMode(GameObject prefab)
@@ -52,10 +54,9 @@ public class MouseSelector : MonoBehaviour, IProtoInitService
     {
         if (Mouse.current == null) return;
 
-        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
-        {
-            return;
-        }
+        if (!_multiSelection.IsSelecting)
+            if (EventSystem.current.IsPointerOverGameObject()) 
+                return;
 
         Vector2 mousePosition = Mouse.current.position.ReadValue();
         Ray ray = _mainCamera.ScreenPointToRay(mousePosition);
@@ -98,8 +99,18 @@ public class MouseSelector : MonoBehaviour, IProtoInitService
     private void OnCreateCircleEntity(InputAction.CallbackContext context)
     {
         var point = _selection.LastClickedPoint;
-        _adder.Add(new CreateEntityCommand(EntityType.RotatingCircle,
+        _adder.Add(new CreateEntityCommand(EntityType.Worker,
             new Vector3(point.x, 0, point.z),
             _playerID.ID));
+    }
+
+    private void OnSetTakeFromGoal(InputAction.CallbackContext context)
+    {
+        _selection.SetTakeFromGoal();
+    }
+
+    private void OnSetCarryIntoGoal(InputAction.CallbackContext context)
+    {
+        _selection.SetCarryIntoGoal();
     }
 }

@@ -2,7 +2,7 @@
 using Leopotam.EcsProto.Unity;
 using UnityEngine;
 
-public class ResourceGeneratorAuthoring : ProtoUnityAuthoring
+public class ResourceGeneratorAuthoring : WarehouseAuthoring
 {
     [Header("Настройки здания")]
     public int OwnerId = 1;
@@ -18,12 +18,6 @@ public class ResourceGeneratorAuthoring : ProtoUnityAuthoring
 
         var aspect = world.Aspect<GameAspect>();
 
-        ref var pos = ref aspect.Positions.Get(entity);
-        pos = new PositionComponent { X = transform.position.x, Y = transform.position.z };
-
-        ref var health = ref aspect.BuildingHealths.Get(entity);
-        health = new BuildingHealthComponent { Current = 100, Max = 100 };
-
         ref var prod = ref aspect.Productions.Get(entity);
         prod = new ProductionComponent
         {
@@ -32,8 +26,7 @@ public class ResourceGeneratorAuthoring : ProtoUnityAuthoring
             CycleTime = CycleTime,
             Progress = 0
         };
-
-        ref var owner = ref aspect.OwnerComponents.Add(entity);
-        owner.OwnerID = OwnerId;
+        ref var ware = ref aspect.WarehousePool.Get(entity);
+        ware.Resourse = ResourceToProduce;
     }
 }
