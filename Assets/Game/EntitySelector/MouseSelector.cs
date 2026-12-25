@@ -1,5 +1,6 @@
 ﻿using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -8,6 +9,8 @@ public class MouseSelector : MonoBehaviour, IProtoInitService
 {
     [SerializeField] private GameObject LastClickedVisual;
     [SerializeField] private RectTransform _selectionBox;
+    [SerializeField] private int breakPrice = 3500;
+    [SerializeField] private int timeToRepair = 120;
 
     [Header("Сетка / размещение")]
     public float GridSize = 1.0f;
@@ -22,6 +25,7 @@ public class MouseSelector : MonoBehaviour, IProtoInitService
     [DI] private InputSystem_Actions _actions;
     [DI] private ICommandAdder _adder;
     [DI] private ThisPlayerID _playerID;
+    [DI] private GameAspect gameAspect;
 
     private void Start()
     {
@@ -43,6 +47,7 @@ public class MouseSelector : MonoBehaviour, IProtoInitService
         _actions.Player.CreateCircleEntity.performed += OnCreateCircleEntity;
         _actions.Player.SetCarryIntoGoal.performed += OnSetCarryIntoGoal;
         _actions.Player.SetTakeFromGoal.performed += OnSetTakeFromGoal;
+        _actions.Player.BreakOpponentsBuilding.performed += OnBreakOpponentsBuilding;
     }
 
     public void StartPlacementMode(GameObject prefab)
@@ -112,5 +117,38 @@ public class MouseSelector : MonoBehaviour, IProtoInitService
     private void OnSetCarryIntoGoal(InputAction.CallbackContext context)
     {
         _selection.SetCarryIntoGoal();
+    }
+
+    private void OnBreakOpponentsBuilding(InputAction.CallbackContext context)
+    {
+        List<ProtoEntity> buildingsToBreak = new();
+        foreach (var building in gameAspect.ProducersIterator)
+        {
+            ref var own = ref gameAspect.OwnerComponents.Get(building);
+            if (own.OwnerID != _playerID.ID)
+            {
+                buildingsToBreak.Add(building);
+            }
+        }
+
+        if (buildingsToBreak.Count == 0) return;
+
+        foreach(var player in gameAspect.PlayerIterator)
+        {
+            ref var pid = ref gameAspect.Players.Get(player);
+            if (pid.ID != _playerID.ID) continue;
+
+            ref var inv = ref gameAspect.Inventories.Get(player);
+
+            if (inv.Money < breakPrice) return;
+
+            inv.Money -= breakPrice;
+            break;
+        }
+
+        int i = Random.Range(0, buildingsToBreak.Count);
+
+        ref var brokeComp = ref gameAspect.BrokenBuildingTagPool.Add(buildingsToBreak[i]);
+        brokeComp.TimeToRepair = timeToRepair;
     }
 }

@@ -9,15 +9,11 @@ public class ProductionSystem : IProtoInitSystem, IProtoRunSystem
     [DI] private UnityUpdateAspect _updateAspect;
     [DI] private UIEvents _uiEvents;
 
-    private ProtoIt _producers;
     private ProtoIt _players;
     [DI] private ThisPlayerID playerID;
 
     public void Init(IProtoSystems systems)
     {
-        _producers = new ProtoIt(new[] { typeof(ProductionComponent), typeof(BuildingHealthComponent), typeof(OwnerComponent), typeof(WarehouseComponent) });
-        _producers.Init(systems.World());
-
         _players = new ProtoIt(new[] { typeof(PlayerTagComponent), typeof(PlayerInventoryComponent) });
         _players.Init(systems.World());
     }
@@ -26,7 +22,7 @@ public class ProductionSystem : IProtoInitSystem, IProtoRunSystem
     {
         float dt = Time.deltaTime;
 
-        foreach (ProtoEntity entity in _producers)
+        foreach (ProtoEntity entity in _aspect.ProducersIterator)
         {
             if (_aspect.InBuildingProcessTagPool.Has(entity)) continue;
 

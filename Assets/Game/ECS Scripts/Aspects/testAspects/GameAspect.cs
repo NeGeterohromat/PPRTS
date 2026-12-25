@@ -18,6 +18,7 @@ public class GameAspect : ProtoAspectInject
     public ProtoPool<BuildingTagComponent> BuildingTagPool;
     public ProtoPool<TradeBaseComponent> TradeBasePool;
     public ProtoPool<NeedTradeBaseUpdateEventComponent> NeedTradeBaseUpdateEventPool;
+    public ProtoPool<BrokenBuildingTagComponent> BrokenBuildingTagPool;
 
     public ProtoPool<PlayerTagComponent> Players;
     public ProtoPool<PlayerInventoryComponent> Inventories;
@@ -30,6 +31,13 @@ public class GameAspect : ProtoAspectInject
     public ProtoIt PlayerIterator = new(new[] { typeof(PlayerTagComponent), typeof(PlayerInventoryComponent) });
     public ProtoIt InBuildingProcessIterator = new(new[] { typeof(InBuildingProcessTagComponent) });
     public ProtoIt TradeBaseIterator = new(new[] { typeof(TradeBaseComponent), typeof(NeedTradeBaseUpdateEventComponent) });
+    public ProtoIt BrokenIterator = new(new[] { typeof(BrokenBuildingTagComponent) });
+    public ProtoItExc ProducersIterator = new ProtoItExc(It.Inc<ProductionComponent, BuildingHealthComponent, OwnerComponent, WarehouseComponent>(), It.Exc<BrokenBuildingTagComponent>());
+}
+
+public struct BrokenBuildingTagComponent 
+{
+    public float TimeToRepair;
 }
 
 [ProtoUnityAuthoring]

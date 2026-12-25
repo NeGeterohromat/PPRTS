@@ -71,6 +71,7 @@ public sealed class EcsStartup : MonoBehaviour
 
             .AddSystem(new BuildingProcessSystem())
             .AddSystem(new TradeFromBaseSystem())
+            .AddSystem(new BrokenBuildingRepairingSystem())
 
             .AddSystem(new OppositionAISystem(aiBuildingPrefab, aiBuildGridPos, buildY))
             
