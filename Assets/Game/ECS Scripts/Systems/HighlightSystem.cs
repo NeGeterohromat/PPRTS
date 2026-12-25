@@ -1,8 +1,5 @@
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
-using UnityEditor.Rendering;
-using UnityEngine;
-using static UnityEngine.EventSystems.EventTrigger;
 
 public class HighlightSystem : IProtoRunSystem
 {

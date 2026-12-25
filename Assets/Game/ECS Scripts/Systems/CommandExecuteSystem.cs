@@ -1,8 +1,5 @@
 ﻿using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.LightTransport;
 
 public class CommandExecuteSystem : IProtoRunSystem
 {
